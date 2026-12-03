@@ -3,7 +3,7 @@
 import random
 from dataclasses import dataclass
 
-from .display import Display
+from .display import Display, WIDTH, HEIGHT
 from .font import FONT, FONT_START
 
 MEMORY_SIZE = 4096
@@ -94,8 +94,14 @@ class CPU:
         self.random_byte = random_byte or (lambda: random.randint(0, 0xFF))
 
         # First hex digit of the opcode -> handler.
-        # Opcode handlers are added in the next step.
-        self.dispatch = {}
+        self.dispatch = {
+            0x0: self._group_0,
+            0x1: self._op_1nnn_jump,
+            0x6: self._op_6xnn_set,
+            0x7: self._op_7xnn_add,
+            0xA: self._op_annn_set_i,
+            0xD: self._op_dxyn_draw,
+        }
 
     # ---------------- loading ----------------
 
@@ -143,3 +149,53 @@ class CPU:
             self.delay_timer -= 1
         if self.sound_timer > 0:
             self.sound_timer -= 1
+
+    # ---------------- instruction handlers ----------------
+
+    def _group_0(self, ins):
+        """00E0 clears the screen; any other 0NNN is ignored."""
+        if ins.opcode == 0x00E0:
+            self.display.clear()
+        elif ins.opcode == 0x00EE:
+            # Return-from-subroutine arrives in Milestone B.
+            raise UnknownOpcodeError(ins.address, ins.opcode)
+        # else: 0NNN (machine-code call on the original hardware) -> ignore
+
+    def _op_1nnn_jump(self, ins):
+        self.pc = ins.nnn & 0xFFF
+
+    def _op_6xnn_set(self, ins):
+        self.v[ins.x] = ins.nn
+
+    def _op_7xnn_add(self, ins):
+        # No carry flag: VF is left untouched.
+        self.v[ins.x] = (self.v[ins.x] + ins.nn) & 0xFF
+
+    def _op_annn_set_i(self, ins):
+        self.i = ins.nnn
+
+    def _op_dxyn_draw(self, ins):
+        """Draw an 8xN sprite from memory[I] at (VX, VY), XOR-ing pixels.
+
+        The start position wraps around the screen; pixels that would fall
+        off the right or bottom edge are clipped (not wrapped).
+        VF = 1 if any lit pixel was turned off, else 0.
+        """
+        start_x = self.v[ins.x] % WIDTH
+        start_y = self.v[ins.y] % HEIGHT
+        collision = 0
+
+        for row in range(ins.n):
+            y = start_y + row
+            if y >= HEIGHT:
+                break  # clip at the bottom
+            sprite_byte = self.memory[(self.i + row) & 0xFFF]
+            for col in range(8):
+                x = start_x + col
+                if x >= WIDTH:
+                    break  # clip at the right
+                bit = (sprite_byte >> (7 - col)) & 1  # leftmost pixel = bit 7
+                if bit and self.display.flip(x, y):
+                    collision = 1
+
+        self.v[0xF] = collision
