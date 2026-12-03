@@ -1,0 +1,7 @@
+# Draw the font glyph "A" at (8, 4) using only Milestone A instructions.
+00E0   # 0x200  clear screen
+A082   # 0x202  I = 0x082  (font start 0x050 + 5 * 0xA)
+6008   # 0x204  V0 = 8     (x)
+6104   # 0x206  V1 = 4     (y)
+D015   # 0x208  draw 5-row sprite at (V0, V1)
+120A   # 0x20A  jump to self -> program finished

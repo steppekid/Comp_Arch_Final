@@ -62,6 +62,15 @@ def decode(opcode, address=0):
     )
 
 
+@dataclass(frozen=True)
+class ExtraInstruction:
+    """A user-registered instruction (for the course 'variant' opcode)."""
+    name: str
+    mask: int
+    match: int
+    handler: object  # callable(cpu, instruction)
+
+
 # --------------------------------------------------------------------------
 # The CPU
 # --------------------------------------------------------------------------
@@ -93,6 +102,9 @@ class CPU:
         # Random source is injectable so tests can make CXNN predictable.
         self.random_byte = random_byte or (lambda: random.randint(0, 0xFF))
 
+        # Variant / extra instructions, checked before the built-in table.
+        self.extra_instructions = []
+
         # First hex digit of the opcode -> handler.
         self.dispatch = {
             0x0: self._group_0,
@@ -116,6 +128,21 @@ class CPU:
         with open(path, "rb") as f:
             self.load_rom(f.read())
 
+    # ---------------- extension hook ----------------
+
+    def register_instruction(self, name, mask, match, handler):
+        """Add an extra instruction.
+
+        An opcode is handled by `handler(cpu, ins)` when
+        (opcode & mask) == match. Example for a made-up "FX75":
+            cpu.register_instruction("FX75", 0xF0FF, 0xF075, my_handler)
+        Extras are checked FIRST, so they may also override a built-in.
+        """
+        if match & ~mask & 0xFFFF:
+            raise ValueError("match has bits set outside of mask")
+        self.extra_instructions.append(
+            ExtraInstruction(name, mask & 0xFFFF, match & 0xFFFF, handler))
+
     # ---------------- the cycle ----------------
 
     def fetch(self):
@@ -131,6 +158,10 @@ class CPU:
 
     def execute(self, ins):
         """Run one decoded instruction."""
+        for extra in self.extra_instructions:
+            if ins.opcode & extra.mask == extra.match:
+                extra.handler(self, ins)
+                return
         handler = self.dispatch.get(ins.opcode >> 12)
         if handler is None:
             raise UnknownOpcodeError(ins.address, ins.opcode)
