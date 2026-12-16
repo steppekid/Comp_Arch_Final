@@ -56,3 +56,12 @@ CACHE_SIZES = [16, 32, 64, 128, 256, 512]      # bytes
 BLOCK_SIZES = [2, 4, 8, 16]                    # bytes
 ASSOCIATIVITIES = [1, 2, 4]                    # 1 = direct-mapped
 RANDOM_SEED = 3021              # makes CXNN and scripted input repeatable
+
+# Keys the scripted "player" presses in each analysed game (CHIP-8 key numbers,
+# see roms/games/README.md). It holds a random one of them for 4-30 frames,
+# sometimes nothing, for the whole 2 minutes.
+ANALYSIS_INPUT_KEYS = {
+    "br8kout.ch8": [0x7, 0x9],
+    "down8.ch8": [0x5, 0x7, 0x9],
+    "slipperyslope.ch8": [0x5, 0x6, 0x7, 0x8, 0x9],
+}

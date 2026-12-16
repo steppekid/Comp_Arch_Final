@@ -31,13 +31,17 @@ class Console:
                  display_wait=config.DISPLAY_WAIT, variant=True, sound=True,
                  scale=config.SCALE, colour_on=config.COLOUR_ON,
                  colour_off=config.COLOUR_OFF, keymap=config.KEYMAP,
-                 trace=False):
+                 trace=False, on_step=None, on_reset=None):
+        """on_step(ins) runs after every instruction and on_reset(cpu) after
+        every (re)start; the Week 3 recorder uses them to watch the CPU."""
         self.rom_bytes = rom_bytes
         self.rom_name = rom_name
         self.instructions_per_frame = instructions_per_frame
         self.display_wait = display_wait
         self.variant = variant
         self.trace = trace
+        self.on_step = on_step
+        self.on_reset = on_reset
         self.scale = scale
         self.on_bytes = bytes(colour_on)
         self.off_bytes = bytes(colour_off)
@@ -70,6 +74,8 @@ class Console:
         if self.variant:
             install_variant(self.cpu)
         self.cpu.load_rom(self.rom_bytes)
+        if self.on_reset:
+            self.on_reset(self.cpu)
         self.error = None
         self.update_caption()
 
@@ -119,7 +125,11 @@ class Console:
         if self.paused:
             self.beeper.update(0)
             return
-        on_step = (lambda ins: print(format_trace(self.cpu, ins))) if self.trace else None
+        def on_step(ins):
+            if self.trace:
+                print(format_trace(self.cpu, ins))
+            if self.on_step:
+                self.on_step(ins)
         try:
             run_frame(self.cpu, self.instructions_per_frame, self.display_wait, on_step)
         except Chip8Error as err:
