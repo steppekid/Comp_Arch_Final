@@ -75,8 +75,10 @@ def _setup():
 
 
 def _save(fig, out_dir, name):
-    for ext in ("png", "pdf"):
-        fig.savefig(out_dir / f"{name}.{ext}", bbox_inches="tight")
+    # No creation date / software version in the files, so reruns are identical.
+    fig.savefig(out_dir / f"{name}.png", bbox_inches="tight", metadata={"Software": None})
+    fig.savefig(out_dir / f"{name}.pdf", bbox_inches="tight",
+                metadata={"CreationDate": None, "Producer": None, "Creator": None})
 
 
 def plot_miss_rate_by_block(game_rows, out_dir):

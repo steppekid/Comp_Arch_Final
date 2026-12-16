@@ -16,6 +16,7 @@ Outputs (under reports/ by default):
 import argparse
 import csv
 import gzip
+import io
 import json
 from dataclasses import asdict
 from pathlib import Path
@@ -33,7 +34,9 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def save_trace(rec, path):
-    with gzip.open(path, "wt", newline="", encoding="utf-8") as f:
+    # mtime=0 keeps the .gz byte-identical between runs (no timestamp inside).
+    with gzip.GzipFile(path, "wb", mtime=0) as raw, \
+            io.TextIOWrapper(raw, encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(["kind", "address", "size"])
         for kind, address, size in rec.accesses:
