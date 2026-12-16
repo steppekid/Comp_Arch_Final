@@ -1,0 +1,284 @@
+<!doctype html><html><head><meta charset='utf-8'><title>CHIP-8 Performance Analysis</title><style>
+@page { size: A4; margin: 15mm 16mm; }
+body { font: 9.6pt/1.36 "Segoe UI", Helvetica, Arial, sans-serif; color: #1a1a1a;
+       max-width: 178mm; margin: 0 auto; }
+h1 { font-size: 17pt; margin: 0 0 2pt; color: #92400e; }
+h2 { font-size: 12pt; margin: 12pt 0 4pt; border-bottom: 1.5px solid #f59e0b;
+     padding-bottom: 1pt; break-after: avoid; }
+h3 { font-size: 10.5pt; margin: 9pt 0 3pt; break-after: avoid; }
+p { margin: 4pt 0; }
+ul { margin: 3pt 0; padding-left: 16pt; }
+li { margin: 1pt 0; }
+table { border-collapse: collapse; margin: 5pt 0; font-size: 8.8pt; break-inside: avoid; }
+th, td { border-bottom: 1px solid #ddd; padding: 2pt 6pt; text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+th { background: #fff7e6; border-bottom: 1.5px solid #d97706; }
+img { max-width: 100%; display: block; margin: 5pt auto; break-inside: avoid; }
+img.half { max-width: 50%; }
+.figures { break-before: page; }
+.figures img { margin: 1pt auto; max-height: 54mm; }
+.figures p { text-align: center; margin: 0 0 5pt; font-size: 8.8pt; }
+code { font: 8.8pt Consolas, monospace; background: #f5f5f4; padding: 0 2px; border-radius: 2px; }
+</style></head><body><h1>CHIP-8 Performance Analysis</h1>
+<p><strong>COMP 3021 Computer Architecture: Final Project, Week 3</strong> · Team A · Kairat Kubatov (CPU, input/output, performance)</p>
+<p>Variant sheet: extra instruction <code>8XY8</code> (multiply), DXYN cost per row = 1 cycle, cache miss penalty = 20 cycles.
+All numbers below are produced by <code>py -m analysis</code>; the full tables are in <code>reports/results/summary.md</code>.</p>
+<h2>1. Method</h2>
+<p><strong>Workload.</strong> Three CHIP-8 Archive games, picked because they behave differently: <em>Br8kout</em> (breakout clone), <em>Down8</em> (endless scrolling faller) and <em>Slippery Slope</em> (ice-sliding puzzle with large level graphics).</p>
+<p><strong>Two minutes of play.</strong> Each game runs for 120 s × 60 frames/s = 7,200 frames with 11 instructions per frame and the CHIP-8 <em>display-wait</em> behaviour (a <code>DXYN</code> ends the frame, as on the COSMAC VIP). The emulator runs headless, so the 2 minutes take about 0.5 s of wall time. A seeded random "player" holds one of the game's control keys (or none) for 4–30 frames at a time, so every run is repeatable. We checked that all three games are still changing the screen in the last frame, so the trace is real gameplay rather than a game-over screen. <code>py -m analysis --live</code> records real human play instead.</p>
+<p><strong>What is recorded.</strong> Every executed instruction (opcode, and whether the next PC was not simply PC + 2, i.e. a <em>taken</em> jump or skip), and every memory access: one access per 2-byte instruction fetch, one per data byte read (<code>DXYN</code> sprite rows, <code>FX65</code>) or written (<code>FX33</code>, <code>FX55</code>).</p>
+<p><strong>Instruction classes.</strong> <em>Arithmetic/logic:</em> <code>7XNN</code>, <code>8XY1</code>–<code>8XYE</code>, <code>8XY8</code> (our variant), <code>CXNN</code>, <code>FX1E</code>. <em>Data transfer:</em> <code>6XNN</code>, <code>8XY0</code>, <code>ANNN</code>, <code>FX07/15/18/29/33/55/65</code>, <code>DXYN</code>, <code>00E0</code>, <code>FX0A</code>. <em>Control:</em> <code>1NNN</code>, <code>BNNN</code>, <code>2NNN</code>, <code>00EE</code> and the skips <code>3XNN/4XNN/5XY0/9XY0/EX9E/EXA1</code>.</p>
+<p><strong>Cost model</strong> (multi-cycle, 1 MHz, so the cycle time is 1 µs): ALU 1 cycle; jumps and skips 2; call and return 3; <code>FX55</code>/<code>FX65</code>/<code>FX33</code> 1 + bytes accessed; <code>DXYN</code> 1 + 1·N; other data moves 1 cycle (an <em>assumption</em>: the brief does not list them). CPU time = IC × CPI × 1 µs.</p>
+<h2>2. Instruction mix and CPI</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Br8kout</th>
+<th>Down8</th>
+<th>Slippery Slope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Instructions in 2 min (IC)</td>
+<td>54,895</td>
+<td>55,257</td>
+<td>52,892</td>
+</tr>
+<tr>
+<td>Arithmetic/logic</td>
+<td>9.7%</td>
+<td>8.5%</td>
+<td>33.9%</td>
+</tr>
+<tr>
+<td>Data transfer</td>
+<td>34.3%</td>
+<td>40.8%</td>
+<td>40.6%</td>
+</tr>
+<tr>
+<td>Control</td>
+<td>56.1%</td>
+<td>50.7%</td>
+<td>25.5%</td>
+</tr>
+<tr>
+<td>Total cycles</td>
+<td>105,972</td>
+<td>101,488</td>
+<td>95,991</td>
+</tr>
+<tr>
+<td><strong>CPI</strong></td>
+<td><strong>1.93</strong></td>
+<td><strong>1.84</strong></td>
+<td><strong>1.81</strong></td>
+</tr>
+<tr>
+<td><strong>CPU time</strong></td>
+<td><strong>106.0 ms</strong></td>
+<td><strong>101.5 ms</strong></td>
+<td><strong>96.0 ms</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Figure 1 shows the mix as bars.</p>
+<p>The two action games are dominated by <strong>control</strong> instructions. Br8kout's most frequent instructions are <code>4XNN</code> (8,633), <code>2NNN</code> (7,717) and <code>00EE</code> (7,715): it calls one subroutine about once per frame (7,717 calls in 7,200 frames) and tests key and collision state with skips. Down8's top three are <code>1NNN</code>, <code>6XNN</code> and <code>3XNN</code>. Its most common sequence is <code>FX07</code> → <code>3XNN</code> → <code>1NNN</code> (5,152 times), a busy-wait loop on the delay timer. Slippery Slope is different: a third of its work is <strong>arithmetic</strong> (<code>FX1E</code>, <code>8XYE</code>, <code>8XY4</code>), most likely because it computes tile addresses (<code>I += offset</code>, doubling with shift-left) to draw its large level graphics.</p>
+<p>All three CPIs are close to 1.8–1.9. Control instructions cost 2–3 cycles and <code>DXYN</code> costs 1 + N. In Down8, <code>DXYN</code> alone accounts for 18,765 of the 39,475 data-transfer cycles (48%). Two minutes of play need only about 0.1 s of a 1 MHz CPU, so <strong>the CPU is busy less than 0.09% of the time</strong>. CHIP-8 games are paced by the 60 Hz timer, not by compute: the instruction budget per frame, not the clock, sets the game speed.</p>
+<h2>3. 5-stage pipeline with forwarding</h2>
+<p>Ideal pipeline: one instruction completes per cycle, plus 4 cycles to fill. With forwarding, a taken jump or skip loses <strong>2 cycles</strong>, and an instruction that reads a register loaded from memory by the instruction right before it stalls <strong>1 cycle</strong>. <code>FX65</code> is the only CHIP-8 instruction that loads registers from memory. We count calls and returns as taken jumps too, because they always redirect fetch.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Br8kout</th>
+<th>Down8</th>
+<th>Slippery Slope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ideal cycles (IC + 4)</td>
+<td>54,899</td>
+<td>55,261</td>
+<td>52,896</td>
+</tr>
+<tr>
+<td>Taken jumps / skips / calls+returns</td>
+<td>2,315 / 10,537 / 15,432</td>
+<td>8,840 / 11,027 / 1,270</td>
+<td>5,826 / 1,947 / 134</td>
+</tr>
+<tr>
+<td>Control stall cycles (× 2)</td>
+<td>56,568</td>
+<td>42,274</td>
+<td>15,814</td>
+</tr>
+<tr>
+<td>Load-use stall cycles (× 1)</td>
+<td>0</td>
+<td>120</td>
+<td>750</td>
+</tr>
+<tr>
+<td><strong>Pipeline CPI</strong></td>
+<td><strong>2.03</strong></td>
+<td><strong>1.77</strong></td>
+<td><strong>1.31</strong></td>
+</tr>
+<tr>
+<td>Speed-up over the multi-cycle model (same 1 MHz clock)</td>
+<td>0.95×</td>
+<td>1.04×</td>
+<td>1.38×</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Control hazards dominate; data hazards barely matter.</strong> Load-use stalls add at most 750 cycles (1.1% of Slippery Slope's total), because <code>FX65</code> is rare and usually followed by an instruction that does not read the loaded registers.</p>
+<p>The pipeline's benefit depends on the mix. Multi-byte instructions (<code>DXYN</code>, <code>FX55</code>, <code>FX65</code>) that cost 1 + N cycles in the multi-cycle model complete in one pipeline slot, and untaken skips cost 1 cycle instead of 2. A taken jump, however, costs 3 instead of 2. Br8kout is 56% control, and 52% of its instructions are taken jumps, skips or calls/returns, so at the same clock the pipeline is actually 5% <em>slower</em>. Slippery Slope has few taken branches and many multi-byte instructions, so it gains 1.38×.</p>
+<p>In a real design the pipeline would also allow a faster clock, roughly 5× in the ideal case. The brief fixes both models at 1 MHz, so the speed-ups above isolate the CPI effect. Branch prediction (e.g. predict "not taken" for skips) or a delayed-branch slot would be the next step for the control-heavy games.</p>
+<h2>4. Cache design space</h2>
+<p>The recorded traces contain 59,768 / 72,180 / 82,363 accesses. We simulated a unified cache with LRU replacement for every size from 16 to 512 B, block sizes 2/4/8/16 B, and direct-mapped, 2-way and 4-way associativity. Combinations where one set does not fit in the cache are skipped. Figures 2 and 3 plot the results.</p>
+<table>
+<thead>
+<tr>
+<th>Miss rate, 8 B blocks, 2-way</th>
+<th>16 B</th>
+<th>64 B</th>
+<th>128 B</th>
+<th>256 B</th>
+<th>512 B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Br8kout</td>
+<td>59.4%</td>
+<td>30.3%</td>
+<td>14.7%</td>
+<td>0.0%</td>
+<td>0.0%</td>
+</tr>
+<tr>
+<td>Down8</td>
+<td>26.2%</td>
+<td>17.7%</td>
+<td>7.7%</td>
+<td>6.1%</td>
+<td>3.4%</td>
+</tr>
+<tr>
+<td>Slippery Slope</td>
+<td>36.6%</td>
+<td>24.5%</td>
+<td>19.0%</td>
+<td>14.8%</td>
+<td>7.5%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Size.</strong> Miss rate falls steadily with size until the cache holds the program's <em>footprint</em>, the bytes it actually touches. Br8kout touches only 194 bytes of code and 3 bytes of sprite data, so a 256 B cache leaves only cold misses (0.04%). Down8 (658 B code + 860 B data) and Slippery Slope (886 B + 313 B) touch more than 512 B, so capacity misses remain even at the largest size.</p>
+<p><strong>Block size.</strong> In this range bigger blocks almost always help: in every configuration except one, 16 B blocks have the lowest miss rate. The exception is Br8kout at 128 B 4-way, where 4 B blocks win (7.1% vs 9.1%) because only 8 blocks fit. Sequential code makes each miss bring in the next several instructions too. The cost of large blocks (fewer blocks, so more conflicts) never outweighs this gain up to 16 B.</p>
+<p><strong>Associativity.</strong> The gains are small, typically 0.5–3 percentage points. The biggest is at 512 B (Slippery Slope, 8 B blocks: 9.8% direct-mapped → 6.2% 4-way), so conflict misses are a minor part of the total. One counter-example: Br8kout at 64 B is worse with 4-way LRU (31.9%) than direct-mapped (28.3%). Its main loop is slightly larger than the cache, and LRU then evicts exactly the block that will be needed next. Direct mapping keeps some blocks resident by luck.</p>
+<h3>AMAT (hit time 1 cycle, miss penalty 20 cycles)</h3>
+<p>AMAT = 1 + miss rate × 20, so every 1% of misses adds 0.2 cycles (Figure 4).</p>
+<table>
+<thead>
+<tr>
+<th>AMAT (cycles), 8 B blocks, 2-way</th>
+<th>16 B</th>
+<th>64 B</th>
+<th>128 B</th>
+<th>256 B</th>
+<th>512 B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Br8kout</td>
+<td>12.88</td>
+<td>7.05</td>
+<td>3.94</td>
+<td>1.01</td>
+<td>1.01</td>
+</tr>
+<tr>
+<td>Down8</td>
+<td>6.24</td>
+<td>4.54</td>
+<td>2.54</td>
+<td>2.22</td>
+<td>1.67</td>
+</tr>
+<tr>
+<td>Slippery Slope</td>
+<td>8.32</td>
+<td>5.90</td>
+<td>4.79</td>
+<td>3.97</td>
+<td>2.50</td>
+</tr>
+</tbody>
+</table>
+<p>Best configuration found: <strong>512 B, 16 B blocks, 4-way</strong>, with AMAT 1.00 / 1.38 / 1.93 for the three games. A 2-way version is almost as good (1.00 / 1.39 / 2.10) and simpler to build. Br8kout alone would be served by a tiny 256 B direct-mapped cache with 2 B blocks (AMAT 1.03). No configuration in the swept range gets Slippery Slope below 1.5 cycles: its footprint is too large for 512 B.</p>
+<h2>5. Temporal and spatial locality</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Br8kout</th>
+<th>Down8</th>
+<th>Slippery Slope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accesses that reuse an address seen ≤ 64 accesses ago</td>
+<td>90.1%</td>
+<td>70.1%</td>
+<td>25.7%</td>
+</tr>
+<tr>
+<td>Median reuse interval (accesses)</td>
+<td>38</td>
+<td>32</td>
+<td>118</td>
+</tr>
+<tr>
+<td>Instruction fetches at previous PC + 2</td>
+<td>48.5%</td>
+<td>61.7%</td>
+<td>85.0%</td>
+</tr>
+<tr>
+<td>Accesses in the same or next 8 B block as the previous one</td>
+<td>71.4%</td>
+<td>94.6%</td>
+<td>91.0%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Temporal locality</strong> (the same address used again soon) comes from loops. Br8kout spends every frame in the same small loop (194 bytes of code in total): 90% of its accesses reuse an address touched within the last 64 accesses. That is why its miss rate drops to almost zero once the cache holds the 194-byte loop, and why its miss rate jumps between 64 and 256 B rather than falling smoothly. Slippery Slope walks through much more code per frame (level drawing, tile maths), so only 26% of accesses are short-range reuses and the cache needs to be much larger.</p>
+<p><strong>Spatial locality</strong> (nearby addresses used close together) comes from straight-line code and from sprites stored as consecutive bytes. 85% of Slippery Slope's fetches are simply the next instruction, and <code>DXYN</code>/<code>FX65</code> read consecutive bytes. This is why larger blocks win: one 16-byte miss brings in the next 7 instructions. Br8kout has the weakest spatial locality: it branches every second instruction (48.5% sequential), so its curves for different block sizes converge once the cache is large enough.</p>
+<p>Locality also explains the AMAT ranking. Strong temporal locality with a small footprint (Br8kout) gives near-perfect hit rates once the loop fits. Strong spatial locality but weak temporal locality (Slippery Slope) needs both larger blocks and more capacity.</p>
+<h2>6. Limitations and assumptions</h2>
+<ul>
+<li>The scripted player is not a human. <code>py -m analysis --live</code> repeats the analysis with real play; those results depend on how you play and are not repeatable.</li>
+<li>Data moves that the brief does not price cost 1 cycle. Calls and returns count as taken jumps in the pipeline model. <code>FX65</code> is the only "load" for the load-use hazard.</li>
+<li>Display wait reduces the effective rate to about 7.5 instructions per frame (11 is the maximum). Setting <code>DISPLAY_WAIT = False</code> in <code>chip8/config.py</code> would raise the IC; we did not repeat the study that way.</li>
+<li>The cache is unified (instructions and data) and memory-mapped I/O is not modelled. The keypad, timers and frame buffer live outside the 4 KB memory.</li>
+</ul>
+<div class="figures">
+<h2>Figures</h2>
+<p><img alt="Figure 1" src="figures/instruction_mix.png" />
+<strong>Figure 1.</strong> Instruction mix over 2 minutes of play.</p>
+<p><img alt="Figure 2" src="figures/miss_rate_by_block.png" />
+<strong>Figure 2.</strong> Direct-mapped miss rate vs cache size, one line per block size.</p>
+<p><img alt="Figure 3" src="figures/miss_rate_by_ways.png" />
+<strong>Figure 3.</strong> Effect of associativity at 8-byte blocks (LRU replacement).</p>
+<p><img class="half" src="figures/amat.png" alt="Figure 4">
+<strong>Figure 4.</strong> AMAT = 1 + miss rate × 20 for 8-byte blocks, 2-way.</p>
+</div></body></html>
