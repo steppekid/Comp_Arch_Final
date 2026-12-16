@@ -6,6 +6,7 @@ import sys
 from .cpu import CPU, Chip8Error
 from .runner import run
 from .trace import format_registers
+from .variant import install_variant
 
 
 def use_utf8_output():
@@ -14,6 +15,14 @@ def use_utf8_output():
         sys.stdout.reconfigure(encoding="utf-8")
     except (AttributeError, ValueError):
         pass
+
+
+def make_cpu(args):
+    """A fresh CPU, with our variant instruction unless --no-variant."""
+    cpu = CPU()
+    if not args.no_variant:
+        install_variant(cpu)
+    return cpu
 
 
 def run_and_show(cpu, args):
@@ -39,6 +48,8 @@ def add_run_options(parser):
                         help="maximum number of instructions to run")
     parser.add_argument("--no-halt", action="store_true",
                         help="do not stop at a jump-to-self loop")
+    parser.add_argument("--no-variant", action="store_true",
+                        help="do not install the Team A extra instruction 8XY8")
 
 
 def main(argv=None):
@@ -48,7 +59,7 @@ def main(argv=None):
     add_run_options(parser)
     args = parser.parse_args(argv)
 
-    cpu = CPU()
+    cpu = make_cpu(args)
     cpu.load_rom_file(args.rom)
     return run_and_show(cpu, args)
 

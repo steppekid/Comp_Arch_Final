@@ -1,0 +1,28 @@
+# Variant test: 8XY8 multiply.  25 * 20 = 500 = 0x01F4
+#   low byte  0xF4 = 244 -> V0     (shown on the top line as "244")
+#   high byte 0x01 =   1 -> VF     (shown on the second line as "1")
+#
+# Run:  py -m chip8.hexrun --file examples/variant_8xy8.hex
+00E0   # 200  clear screen
+6019   # 202  V0 = 25
+6114   # 204  V1 = 20
+8018   # 206  8XY8: V0 = low(V0*V1) = 0xF4, VF = high = 0x01
+8DF0   # 208  VD = VF   (keep the high byte safe)
+A300   # 20A  I = 0x300 (scratch memory)
+F033   # 20C  BCD of V0 -> mem[300..302] = 2, 4, 4
+F265   # 20E  V0, V1, V2 = 2, 4, 4
+6A08   # 210  VA = 8  (x)
+6B04   # 212  VB = 4  (y)
+F029   # 214  I = glyph for V0 ("2")
+DAB5   # 216  draw
+7A05   # 218  x += 5
+F129   # 21A  I = glyph for V1 ("4")
+DAB5   # 21C  draw
+7A05   # 21E  x += 5
+F229   # 220  I = glyph for V2 ("4")
+DAB5   # 222  draw
+6A08   # 224  x = 8
+6B0C   # 226  y = 12
+FD29   # 228  I = glyph for VD ("1")
+DAB5   # 22A  draw
+122C   # 22C  jump to self -> done

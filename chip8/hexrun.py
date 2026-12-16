@@ -10,8 +10,7 @@ Everything after '#' on a line is a comment.
 import argparse
 import sys
 
-from .cli import add_run_options, run_and_show, use_utf8_output
-from .cpu import CPU
+from .cli import add_run_options, make_cpu, run_and_show, use_utf8_output
 
 
 def parse_hex_program(text):
@@ -45,7 +44,7 @@ def main(argv=None):
     else:
         parser.error("give a program string or --file")
 
-    cpu = CPU()
+    cpu = make_cpu(args)
     cpu.load_rom(parse_hex_program(text))
     return run_and_show(cpu, args)
 
