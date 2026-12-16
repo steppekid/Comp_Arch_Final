@@ -1,0 +1,2653 @@
+{
+ "settings": {
+  "seconds": 120,
+  "mode": "scripted",
+  "instructions/frame": 11,
+  "display wait": true,
+  "DXYN cost/row": 1,
+  "miss penalty": 20,
+  "hit time": 1,
+  "clock": "1 MHz",
+  "seed": 3021
+ },
+ "games": {
+  "br8kout.ch8": {
+   "mode": "scripted",
+   "frames": 7200,
+   "mix": {
+    "total": 54895,
+    "by_group": {
+     "arithmetic/logic": 5301,
+     "data transfer": 18822,
+     "control": 30772
+    },
+    "share": {
+     "arithmetic/logic": 0.09656617178249385,
+     "data transfer": 0.34287275708170145,
+     "control": 0.5605610711358047
+    },
+    "top": [
+     [
+      "4XNN",
+      8633
+     ],
+     [
+      "2NNN",
+      7717
+     ],
+     [
+      "00EE",
+      7715
+     ],
+     [
+      "6XNN",
+      5081
+     ],
+     [
+      "DXYN",
+      4873
+     ],
+     [
+      "ANNN",
+      4249
+     ],
+     [
+      "EXA1",
+      2506
+     ],
+     [
+      "8XY4",
+      2504
+     ],
+     [
+      "1NNN",
+      2315
+     ],
+     [
+      "7XNN",
+      1873
+     ]
+    ],
+    "by_pattern": {
+     "1NNN": 2315,
+     "6XNN": 5081,
+     "CXNN": 1,
+     "4XNN": 8633,
+     "2NNN": 7717,
+     "ANNN": 4249,
+     "DXYN": 4873,
+     "00EE": 7715,
+     "8XY0": 1665,
+     "7XNN": 1873,
+     "8XY7": 728,
+     "EXA1": 2506,
+     "8XY4": 2504,
+     "FX07": 1690,
+     "3XNN": 1690,
+     "FX15": 1252,
+     "5XY0": 196,
+     "8XY2": 195,
+     "00E0": 12
+    }
+   },
+   "cpi": {
+    "instructions": 54895,
+    "cycles": 105972,
+    "cycles_by_group": {
+     "arithmetic/logic": 5301,
+     "data transfer": 23695,
+     "control": 76976
+    },
+    "cpi": 1.930449039074597,
+    "clock_hz": 1000000,
+    "cpu_time_s": 0.105972
+   },
+   "pipe": {
+    "instructions": 54895,
+    "fill_cycles": 4,
+    "taken_jumps": 2315,
+    "taken_skips": 10537,
+    "taken_calls_returns": 15432,
+    "control_stalls": 56568,
+    "load_use_stalls": 0,
+    "total_cycles": 111467,
+    "cpi": 2.0305492303488477,
+    "cpu_time_s": 0.111467
+   },
+   "locality": {
+    "accesses": 59768,
+    "footprint_bytes": 197,
+    "instr_footprint_bytes": 194,
+    "data_footprint_bytes": 3,
+    "median_reuse_interval": 38.0,
+    "reused_within_64": 0.9010339981260875,
+    "sequential_fetch_share": 0.48474360142089445,
+    "near_block_share": 0.7138267969481997
+   },
+   "sweep": [
+    {
+     "size": 16,
+     "block": 2,
+     "ways": 1,
+     "accesses": 59768,
+     "misses": 51408,
+     "miss_rate": 0.8601258198367019,
+     "instr_miss_rate": 0.8616996083432007,
+     "data_miss_rate": 0.8423968807715986,
+     "amat": 18.202516396734037
+    },
+    {
+     "size": 16,
+     "block": 2,
+     "ways": 2,
+     "accesses": 59768,
+     "misses": 51729,
+     "miss_rate": 0.8654965868023022,
+     "instr_miss_rate": 0.8673285362965661,
+     "data_miss_rate": 0.8448594295095424,
+     "amat": 18.309931736046046
+    },
+    {
+     "size": 16,
+     "block": 2,
+     "ways": 4,
+     "accesses": 59768,
+     "misses": 52969,
+     "miss_rate": 0.8862434747691073,
+     "instr_miss_rate": 0.8901357136351216,
+     "data_miss_rate": 0.8423968807715986,
+     "amat": 18.724869495382144
+    },
+    {
+     "size": 16,
+     "block": 4,
+     "ways": 1,
+     "accesses": 59768,
+     "misses": 41830,
+     "miss_rate": 0.699872841654397,
+     "instr_miss_rate": 0.680699517260224,
+     "data_miss_rate": 0.9158629181202544,
+     "amat": 14.99745683308794
+    },
+    {
+     "size": 16,
+     "block": 4,
+     "ways": 2,
+     "accesses": 59768,
+     "misses": 42638,
+     "miss_rate": 0.7133917815553473,
+     "instr_miss_rate": 0.6879679387922397,
+     "data_miss_rate": 0.9997947876051714,
+     "amat": 15.267835631106946
+    },
+    {
+     "size": 16,
+     "block": 4,
+     "ways": 4,
+     "accesses": 59768,
+     "misses": 42638,
+     "miss_rate": 0.7133917815553473,
+     "instr_miss_rate": 0.6879497221969214,
+     "data_miss_rate": 1.0,
+     "amat": 15.267835631106946
+    },
+    {
+     "size": 16,
+     "block": 8,
+     "ways": 1,
+     "accesses": 59768,
+     "misses": 35706,
+     "miss_rate": 0.5974099852764021,
+     "instr_miss_rate": 0.5896529738591857,
+     "data_miss_rate": 0.6847937615431972,
+     "amat": 12.948199705528042
+    },
+    {
+     "size": 16,
+     "block": 8,
+     "ways": 2,
+     "accesses": 59768,
+     "misses": 35510,
+     "miss_rate": 0.5941306384687458,
+     "instr_miss_rate": 0.585863922032972,
+     "data_miss_rate": 0.687256310281141,
+     "amat": 12.882612769374916
+    },
+    {
+     "size": 16,
+     "block": 16,
+     "ways": 1,
+     "accesses": 59768,
+     "misses": 26323,
+     "miss_rate": 0.4404196225404899,
+     "instr_miss_rate": 0.46435923125967754,
+     "data_miss_rate": 0.17073671249743486,
+     "amat": 9.808392450809798
+    },
+    {
+     "size": 32,
+     "block": 2,
+     "ways": 1,
+     "accesses": 59768,
+     "misses": 47945,
+     "miss_rate": 0.8021851157810199,
+     "instr_miss_rate": 0.7988523544949448,
+     "data_miss_rate": 0.8397291196388262,
+     "amat": 17.043702315620397
+    },
+    {
+     "size": 32,
+     "block": 2,
+     "ways": 2,
+     "accesses": 59768,
+     "misses": 44082,
+     "miss_rate": 0.7375518672199171,
+     "instr_miss_rate": 0.7761909099189361,
+     "data_miss_rate": 0.302277857582598,
+     "amat": 15.751037344398341
+    },
+    {
+     "size": 32,
+     "block": 2,
+     "ways": 4,
+     "accesses": 59768,
+     "misses": 43898,
+     "miss_rate": 0.7344732967474233,
+     "instr_miss_rate": 0.7728390563803625,
+     "data_miss_rate": 0.302277857582598,
+     "amat": 15.689465934948467
+    },
+    {
+     "size": 32,
+     "block": 4,
+     "ways": 1,
+     "accesses": 59768,
+     "misses": 36227,
+     "miss_rate": 0.6061270244947129,
+     "instr_miss_rate": 0.5788687494307314,
+     "data_miss_rate": 0.913195156987482,
+     "amat": 13.122540489894257
+    },
+    {
+     "size": 32,
+     "block": 4,
+     "ways": 2,
+     "accesses": 59768,
+     "misses": 29997,
+     "miss_rate": 0.5018906438227814,
+     "instr_miss_rate": 0.5179706712815375,
+     "data_miss_rate": 0.32074697311717626,
+     "amat": 11.037812876455627
+    },
+    {
+     "size": 32,
+     "block": 4,
+     "ways": 4,
+     "accesses": 59768,
+     "misses": 29969,
+     "miss_rate": 0.501422165707402,
+     "instr_miss_rate": 0.517460606612624,
+     "data_miss_rate": 0.32074697311717626,
+     "amat": 11.028443314148038
+    },
+    {
+     "size": 32,
+     "block": 8,
+     "ways": 1,
+     "accesses": 59768,
+     "misses": 28325,
+     "miss_rate": 0.4739158077901218,
+     "instr_miss_rate": 0.45545131614901174,
+     "data_miss_rate": 0.6819207880155962,
+     "amat": 10.478316155802437
+    },
+    {
+     "size": 32,
+     "block": 8,
+     "ways": 2,
+     "accesses": 59768,
+     "misses": 26891,
+     "miss_rate": 0.44992303573818765,
+     "instr_miss_rate": 0.429091902723381,
+     "data_miss_rate": 0.6845885491483685,
+     "amat": 9.998460714763754
+    },
+    {
+     "size": 32,
+     "block": 8,
+     "ways": 4,
+     "accesses": 59768,
+     "misses": 24307,
+     "miss_rate": 0.40668919823316824,
+     "instr_miss_rate": 0.39196648146461427,
+     "data_miss_rate": 0.572542581571927,
+     "amat": 9.133783964663365
+    },
+    {
+     "size": 32,
+     "block": 16,
+     "ways": 1,
+     "accesses": 59768,
+     "misses": 19983,
+     "miss_rate": 0.33434279212956763,
+     "instr_miss_rate": 0.34888423353675196,
+     "data_miss_rate": 0.1705315001026062,
+     "amat": 7.686855842591353
+    },
+    {
+     "size": 32,
+     "block": 16,
+     "ways": 2,
+     "accesses": 59768,
+     "misses": 20865,
+     "miss_rate": 0.3490998527640209,
+     "instr_miss_rate": 0.3649330540122051,
+     "data_miss_rate": 0.17073671249743486,
+     "amat": 7.981997055280418
+    },
+    {
+     "size": 64,
+     "block": 2,
+     "ways": 1,
+     "accesses": 59768,
+     "misses": 25600,
+     "miss_rate": 0.4283228483469415,
+     "instr_miss_rate": 0.4395482284361053,
+     "data_miss_rate": 0.3018674327929407,
+     "amat": 9.56645696693883
+    },
+    {
+     "size": 64,
+     "block": 2,
+     "ways": 2,
+     "accesses": 59768,
+     "misses": 33245,
+     "miss_rate": 0.5562341052067996,
+     "instr_miss_rate": 0.5789962655979597,
+     "data_miss_rate": 0.29981530884465424,
+     "amat": 12.124682104135992
+    },
+    {
+     "size": 64,
+     "block": 2,
+     "ways": 4,
+     "accesses": 59768,
+     "misses": 40596,
+     "miss_rate": 0.6792263418551734,
+     "instr_miss_rate": 0.7129064577830404,
+     "data_miss_rate": 0.29981530884465424,
+     "amat": 14.584526837103468
+    },
+    {
+     "size": 64,
+     "block": 4,
+     "ways": 1,
+     "accesses": 59768,
+     "misses": 21767,
+     "miss_rate": 0.36419154062374515,
+     "instr_miss_rate": 0.36322069405228163,
+     "data_miss_rate": 0.3751282577467679,
+     "amat": 8.283830812474903
+    },
+    {
+     "size": 64,
+     "block": 4,
+     "ways": 2,
+     "accesses": 59768,
+     "misses": 25183,
+     "miss_rate": 0.42134587070004015,
+     "instr_miss_rate": 0.4319519081883596,
+     "data_miss_rate": 0.3018674327929407,
+     "amat": 9.426917414000803
+    },
+    {
+     "size": 64,
+     "block": 4,
+     "ways": 4,
+     "accesses": 59768,
+     "misses": 28727,
+     "miss_rate": 0.48064181501806985,
+     "instr_miss_rate": 0.49671190454504055,
+     "data_miss_rate": 0.29961009644982556,
+     "amat": 10.612836300361398
+    },
+    {
+     "size": 64,
+     "block": 8,
+     "ways": 1,
+     "accesses": 59768,
+     "misses": 16940,
+     "miss_rate": 0.2834292598045777,
+     "instr_miss_rate": 0.2822297112669642,
+     "data_miss_rate": 0.29694233531705316,
+     "amat": 6.668585196091555
+    },
+    {
+     "size": 64,
+     "block": 8,
+     "ways": 2,
+     "accesses": 59768,
+     "misses": 18085,
+     "miss_rate": 0.3025866684513452,
+     "instr_miss_rate": 0.3030877129064578,
+     "data_miss_rate": 0.29694233531705316,
+     "amat": 7.051733369026904
+    },
+    {
+     "size": 64,
+     "block": 8,
+     "ways": 4,
+     "accesses": 59768,
+     "misses": 19047,
+     "miss_rate": 0.3186822379868826,
+     "instr_miss_rate": 0.3341652245195373,
+     "data_miss_rate": 0.1442643135645393,
+     "amat": 7.373644759737652
+    },
+    {
+     "size": 64,
+     "block": 16,
+     "ways": 1,
+     "accesses": 59768,
+     "misses": 13178,
+     "miss_rate": 0.22048587873109357,
+     "instr_miss_rate": 0.23628745787412334,
+     "data_miss_rate": 0.04247896572953006,
+     "amat": 5.4097175746218715
+    },
+    {
+     "size": 64,
+     "block": 16,
+     "ways": 2,
+     "accesses": 59768,
+     "misses": 12888,
+     "miss_rate": 0.21563378396466337,
+     "instr_miss_rate": 0.2312232443756262,
+     "data_miss_rate": 0.04001641699158629,
+     "amat": 5.3126756792932675
+    },
+    {
+     "size": 64,
+     "block": 16,
+     "ways": 4,
+     "accesses": 59768,
+     "misses": 12514,
+     "miss_rate": 0.20937625485209477,
+     "instr_miss_rate": 0.2244102377265689,
+     "data_miss_rate": 0.04001641699158629,
+     "amat": 5.187525097041895
+    },
+    {
+     "size": 128,
+     "block": 2,
+     "ways": 1,
+     "accesses": 59768,
+     "misses": 9785,
+     "miss_rate": 0.16371636996386027,
+     "instr_miss_rate": 0.15411239639311414,
+     "data_miss_rate": 0.27190642314795815,
+     "amat": 4.2743273992772055
+    },
+    {
+     "size": 128,
+     "block": 2,
+     "ways": 2,
+     "accesses": 59768,
+     "misses": 12822,
+     "miss_rate": 0.21452951412126892,
+     "instr_miss_rate": 0.2069769560069223,
+     "data_miss_rate": 0.29961009644982556,
+     "amat": 5.290590282425378
+    },
+    {
+     "size": 128,
+     "block": 2,
+     "ways": 4,
+     "accesses": 59768,
+     "misses": 5045,
+     "miss_rate": 0.08440971757462187,
+     "instr_miss_rate": 0.08448856908643775,
+     "data_miss_rate": 0.0835214446952596,
+     "amat": 2.6881943514924376
+    },
+    {
+     "size": 128,
+     "block": 4,
+     "ways": 1,
+     "accesses": 59768,
+     "misses": 10260,
+     "miss_rate": 0.17166376656404764,
+     "instr_miss_rate": 0.1627834957646416,
+     "data_miss_rate": 0.2717012107531295,
+     "amat": 4.433275331280953
+    },
+    {
+     "size": 128,
+     "block": 4,
+     "ways": 2,
+     "accesses": 59768,
+     "misses": 10973,
+     "miss_rate": 0.1835932271449605,
+     "instr_miss_rate": 0.17311230531013755,
+     "data_miss_rate": 0.301662220398112,
+     "amat": 4.67186454289921
+    },
+    {
+     "size": 128,
+     "block": 4,
+     "ways": 4,
+     "accesses": 59768,
+     "misses": 4222,
+     "miss_rate": 0.07063980725471825,
+     "instr_miss_rate": 0.06951452773476637,
+     "data_miss_rate": 0.08331623230043095,
+     "amat": 2.412796145094365
+    },
+    {
+     "size": 128,
+     "block": 8,
+     "ways": 1,
+     "accesses": 59768,
+     "misses": 8591,
+     "miss_rate": 0.14373912461517868,
+     "instr_miss_rate": 0.14726295655342017,
+     "data_miss_rate": 0.10404268417812436,
+     "amat": 3.8747824923035736
+    },
+    {
+     "size": 128,
+     "block": 8,
+     "ways": 2,
+     "accesses": 59768,
+     "misses": 8784,
+     "miss_rate": 0.1469682773390443,
+     "instr_miss_rate": 0.14445760087439657,
+     "data_miss_rate": 0.1752513851836651,
+     "amat": 3.939365546780886
+    },
+    {
+     "size": 128,
+     "block": 8,
+     "ways": 4,
+     "accesses": 59768,
+     "misses": 4903,
+     "miss_rate": 0.08203386427519743,
+     "instr_miss_rate": 0.08918845067856818,
+     "data_miss_rate": 0.0014364867638005335,
+     "amat": 2.6406772855039486
+    },
+    {
+     "size": 128,
+     "block": 16,
+     "ways": 1,
+     "accesses": 59768,
+     "misses": 7739,
+     "miss_rate": 0.12948400481863204,
+     "instr_miss_rate": 0.14075963202477457,
+     "data_miss_rate": 0.002462548737943772,
+     "amat": 3.589680096372641
+    },
+    {
+     "size": 128,
+     "block": 16,
+     "ways": 2,
+     "accesses": 59768,
+     "misses": 7529,
+     "miss_rate": 0.12597041895328603,
+     "instr_miss_rate": 0.13715274615174425,
+     "data_miss_rate": 0.0,
+     "amat": 3.5194083790657205
+    },
+    {
+     "size": 128,
+     "block": 16,
+     "ways": 4,
+     "accesses": 59768,
+     "misses": 5419,
+     "miss_rate": 0.09066724668719046,
+     "instr_miss_rate": 0.09871573003005739,
+     "data_miss_rate": 0.0,
+     "amat": 2.8133449337438092
+    },
+    {
+     "size": 256,
+     "block": 2,
+     "ways": 1,
+     "accesses": 59768,
+     "misses": 83,
+     "miss_rate": 0.0013887029848748493,
+     "instr_miss_rate": 0.0014937608161034702,
+     "data_miss_rate": 0.00020521239482864764,
+     "amat": 1.027774059697497
+    },
+    {
+     "size": 256,
+     "block": 2,
+     "ways": 2,
+     "accesses": 59768,
+     "misses": 83,
+     "miss_rate": 0.0013887029848748493,
+     "instr_miss_rate": 0.0014937608161034702,
+     "data_miss_rate": 0.00020521239482864764,
+     "amat": 1.027774059697497
+    },
+    {
+     "size": 256,
+     "block": 2,
+     "ways": 4,
+     "accesses": 59768,
+     "misses": 83,
+     "miss_rate": 0.0013887029848748493,
+     "instr_miss_rate": 0.0014937608161034702,
+     "data_miss_rate": 0.00020521239482864764,
+     "amat": 1.027774059697497
+    },
+    {
+     "size": 256,
+     "block": 4,
+     "ways": 1,
+     "accesses": 59768,
+     "misses": 46,
+     "miss_rate": 0.0007696426181234105,
+     "instr_miss_rate": 0.0008379633846434102,
+     "data_miss_rate": 0.0,
+     "amat": 1.0153928523624682
+    },
+    {
+     "size": 256,
+     "block": 4,
+     "ways": 2,
+     "accesses": 59768,
+     "misses": 46,
+     "miss_rate": 0.0007696426181234105,
+     "instr_miss_rate": 0.0008379633846434102,
+     "data_miss_rate": 0.0,
+     "amat": 1.0153928523624682
+    },
+    {
+     "size": 256,
+     "block": 4,
+     "ways": 4,
+     "accesses": 59768,
+     "misses": 46,
+     "miss_rate": 0.0007696426181234105,
+     "instr_miss_rate": 0.0008379633846434102,
+     "data_miss_rate": 0.0,
+     "amat": 1.0153928523624682
+    },
+    {
+     "size": 256,
+     "block": 8,
+     "ways": 1,
+     "accesses": 59768,
+     "misses": 24,
+     "miss_rate": 0.00040155267032525766,
+     "instr_miss_rate": 0.00043719828764004007,
+     "data_miss_rate": 0.0,
+     "amat": 1.0080310534065051
+    },
+    {
+     "size": 256,
+     "block": 8,
+     "ways": 2,
+     "accesses": 59768,
+     "misses": 24,
+     "miss_rate": 0.00040155267032525766,
+     "instr_miss_rate": 0.00043719828764004007,
+     "data_miss_rate": 0.0,
+     "amat": 1.0080310534065051
+    },
+    {
+     "size": 256,
+     "block": 8,
+     "ways": 4,
+     "accesses": 59768,
+     "misses": 24,
+     "miss_rate": 0.00040155267032525766,
+     "instr_miss_rate": 0.00043719828764004007,
+     "data_miss_rate": 0.0,
+     "amat": 1.0080310534065051
+    },
+    {
+     "size": 256,
+     "block": 16,
+     "ways": 1,
+     "accesses": 59768,
+     "misses": 12,
+     "miss_rate": 0.00020077633516262883,
+     "instr_miss_rate": 0.00021859914382002003,
+     "data_miss_rate": 0.0,
+     "amat": 1.0040155267032527
+    },
+    {
+     "size": 256,
+     "block": 16,
+     "ways": 2,
+     "accesses": 59768,
+     "misses": 12,
+     "miss_rate": 0.00020077633516262883,
+     "instr_miss_rate": 0.00021859914382002003,
+     "data_miss_rate": 0.0,
+     "amat": 1.0040155267032527
+    },
+    {
+     "size": 256,
+     "block": 16,
+     "ways": 4,
+     "accesses": 59768,
+     "misses": 12,
+     "miss_rate": 0.00020077633516262883,
+     "instr_miss_rate": 0.00021859914382002003,
+     "data_miss_rate": 0.0,
+     "amat": 1.0040155267032527
+    },
+    {
+     "size": 512,
+     "block": 2,
+     "ways": 1,
+     "accesses": 59768,
+     "misses": 83,
+     "miss_rate": 0.0013887029848748493,
+     "instr_miss_rate": 0.0014937608161034702,
+     "data_miss_rate": 0.00020521239482864764,
+     "amat": 1.027774059697497
+    },
+    {
+     "size": 512,
+     "block": 2,
+     "ways": 2,
+     "accesses": 59768,
+     "misses": 83,
+     "miss_rate": 0.0013887029848748493,
+     "instr_miss_rate": 0.0014937608161034702,
+     "data_miss_rate": 0.00020521239482864764,
+     "amat": 1.027774059697497
+    },
+    {
+     "size": 512,
+     "block": 2,
+     "ways": 4,
+     "accesses": 59768,
+     "misses": 83,
+     "miss_rate": 0.0013887029848748493,
+     "instr_miss_rate": 0.0014937608161034702,
+     "data_miss_rate": 0.00020521239482864764,
+     "amat": 1.027774059697497
+    },
+    {
+     "size": 512,
+     "block": 4,
+     "ways": 1,
+     "accesses": 59768,
+     "misses": 46,
+     "miss_rate": 0.0007696426181234105,
+     "instr_miss_rate": 0.0008379633846434102,
+     "data_miss_rate": 0.0,
+     "amat": 1.0153928523624682
+    },
+    {
+     "size": 512,
+     "block": 4,
+     "ways": 2,
+     "accesses": 59768,
+     "misses": 46,
+     "miss_rate": 0.0007696426181234105,
+     "instr_miss_rate": 0.0008379633846434102,
+     "data_miss_rate": 0.0,
+     "amat": 1.0153928523624682
+    },
+    {
+     "size": 512,
+     "block": 4,
+     "ways": 4,
+     "accesses": 59768,
+     "misses": 46,
+     "miss_rate": 0.0007696426181234105,
+     "instr_miss_rate": 0.0008379633846434102,
+     "data_miss_rate": 0.0,
+     "amat": 1.0153928523624682
+    },
+    {
+     "size": 512,
+     "block": 8,
+     "ways": 1,
+     "accesses": 59768,
+     "misses": 24,
+     "miss_rate": 0.00040155267032525766,
+     "instr_miss_rate": 0.00043719828764004007,
+     "data_miss_rate": 0.0,
+     "amat": 1.0080310534065051
+    },
+    {
+     "size": 512,
+     "block": 8,
+     "ways": 2,
+     "accesses": 59768,
+     "misses": 24,
+     "miss_rate": 0.00040155267032525766,
+     "instr_miss_rate": 0.00043719828764004007,
+     "data_miss_rate": 0.0,
+     "amat": 1.0080310534065051
+    },
+    {
+     "size": 512,
+     "block": 8,
+     "ways": 4,
+     "accesses": 59768,
+     "misses": 24,
+     "miss_rate": 0.00040155267032525766,
+     "instr_miss_rate": 0.00043719828764004007,
+     "data_miss_rate": 0.0,
+     "amat": 1.0080310534065051
+    },
+    {
+     "size": 512,
+     "block": 16,
+     "ways": 1,
+     "accesses": 59768,
+     "misses": 12,
+     "miss_rate": 0.00020077633516262883,
+     "instr_miss_rate": 0.00021859914382002003,
+     "data_miss_rate": 0.0,
+     "amat": 1.0040155267032527
+    },
+    {
+     "size": 512,
+     "block": 16,
+     "ways": 2,
+     "accesses": 59768,
+     "misses": 12,
+     "miss_rate": 0.00020077633516262883,
+     "instr_miss_rate": 0.00021859914382002003,
+     "data_miss_rate": 0.0,
+     "amat": 1.0040155267032527
+    },
+    {
+     "size": 512,
+     "block": 16,
+     "ways": 4,
+     "accesses": 59768,
+     "misses": 12,
+     "miss_rate": 0.00020077633516262883,
+     "instr_miss_rate": 0.00021859914382002003,
+     "data_miss_rate": 0.0,
+     "amat": 1.0040155267032527
+    }
+   ],
+   "best": {
+    "size": 256,
+    "block": 2,
+    "ways": 1,
+    "accesses": 59768,
+    "misses": 83,
+    "miss_rate": 0.0013887029848748493,
+    "instr_miss_rate": 0.0014937608161034702,
+    "data_miss_rate": 0.00020521239482864764,
+    "amat": 1.027774059697497
+   }
+  },
+  "down8.ch8": {
+   "mode": "scripted",
+   "frames": 7200,
+   "mix": {
+    "total": 55257,
+    "by_group": {
+     "arithmetic/logic": 4693,
+     "data transfer": 22539,
+     "control": 28025
+    },
+    "share": {
+     "arithmetic/logic": 0.08493041605588432,
+     "data transfer": 0.4078940224767903,
+     "control": 0.5071755614673255
+    },
+    "top": [
+     [
+      "1NNN",
+      8840
+     ],
+     [
+      "6XNN",
+      8226
+     ],
+     [
+      "3XNN",
+      8125
+     ],
+     [
+      "FX07",
+      5903
+     ],
+     [
+      "4XNN",
+      5872
+     ],
+     [
+      "DXYN",
+      3568
+     ],
+     [
+      "EXA1",
+      3233
+     ],
+     [
+      "ANNN",
+      2037
+     ],
+     [
+      "7XNN",
+      1987
+     ],
+     [
+      "8XY4",
+      1133
+     ]
+    ],
+    "by_pattern": {
+     "1NNN": 8840,
+     "ANNN": 2037,
+     "2NNN": 635,
+     "6XNN": 8226,
+     "DXYN": 3568,
+     "FX1E": 448,
+     "8XY4": 1133,
+     "4XNN": 5872,
+     "3XNN": 8125,
+     "7XNN": 1987,
+     "00EE": 635,
+     "EXA1": 3233,
+     "FX15": 751,
+     "FX07": 5903,
+     "00E0": 56,
+     "FX65": 525,
+     "8XY7": 1011,
+     "FX29": 977,
+     "EX9E": 685,
+     "FX55": 147,
+     "CXNN": 90,
+     "8XY0": 171,
+     "FX18": 63,
+     "FX33": 115,
+     "8XY5": 24
+    }
+   },
+   "cpi": {
+    "instructions": 55257,
+    "cycles": 101488,
+    "cycles_by_group": {
+     "arithmetic/logic": 4693,
+     "data transfer": 39475,
+     "control": 57320
+    },
+    "cpi": 1.8366541795609606,
+    "clock_hz": 1000000,
+    "cpu_time_s": 0.101488
+   },
+   "pipe": {
+    "instructions": 55257,
+    "fill_cycles": 4,
+    "taken_jumps": 8840,
+    "taken_skips": 11027,
+    "taken_calls_returns": 1270,
+    "control_stalls": 42274,
+    "load_use_stalls": 120,
+    "total_cycles": 97655,
+    "cpi": 1.7672874025010405,
+    "cpu_time_s": 0.097655
+   },
+   "locality": {
+    "accesses": 72180,
+    "footprint_bytes": 1518,
+    "instr_footprint_bytes": 658,
+    "data_footprint_bytes": 860,
+    "median_reuse_interval": 32,
+    "reused_within_64": 0.7013854253255749,
+    "sequential_fetch_share": 0.6174602312829144,
+    "near_block_share": 0.9461900803546689
+   },
+   "sweep": [
+    {
+     "size": 16,
+     "block": 2,
+     "ways": 1,
+     "accesses": 72180,
+     "misses": 41168,
+     "miss_rate": 0.570351898032696,
+     "instr_miss_rate": 0.6028919412925059,
+     "data_miss_rate": 0.46410210955504344,
+     "amat": 12.40703796065392
+    },
+    {
+     "size": 16,
+     "block": 2,
+     "ways": 2,
+     "accesses": 72180,
+     "misses": 41264,
+     "miss_rate": 0.571681906345248,
+     "instr_miss_rate": 0.6164286877680656,
+     "data_miss_rate": 0.42557466170300773,
+     "amat": 12.43363812690496
+    },
+    {
+     "size": 16,
+     "block": 2,
+     "ways": 4,
+     "accesses": 72180,
+     "misses": 41322,
+     "miss_rate": 0.5724854530340815,
+     "instr_miss_rate": 0.6240838264835225,
+     "data_miss_rate": 0.40400638184719023,
+     "amat": 12.44970906068163
+    },
+    {
+     "size": 16,
+     "block": 4,
+     "ways": 1,
+     "accesses": 72180,
+     "misses": 30033,
+     "miss_rate": 0.4160847880299252,
+     "instr_miss_rate": 0.42564742928497745,
+     "data_miss_rate": 0.3848608402765467,
+     "amat": 9.321695760598505
+    },
+    {
+     "size": 16,
+     "block": 4,
+     "ways": 2,
+     "accesses": 72180,
+     "misses": 29387,
+     "miss_rate": 0.407134940426711,
+     "instr_miss_rate": 0.4228423548147746,
+     "data_miss_rate": 0.3558470720321456,
+     "amat": 9.14269880853422
+    },
+    {
+     "size": 16,
+     "block": 4,
+     "ways": 4,
+     "accesses": 72180,
+     "misses": 29356,
+     "miss_rate": 0.4067054585757828,
+     "instr_miss_rate": 0.4195124599598241,
+     "data_miss_rate": 0.3648880222182828,
+     "amat": 9.134109171515655
+    },
+    {
+     "size": 16,
+     "block": 8,
+     "ways": 1,
+     "accesses": 72180,
+     "misses": 20253,
+     "miss_rate": 0.28059019118869494,
+     "instr_miss_rate": 0.2699748448160414,
+     "data_miss_rate": 0.3152514329610589,
+     "amat": 6.611803823773899
+    },
+    {
+     "size": 16,
+     "block": 8,
+     "ways": 2,
+     "accesses": 72180,
+     "misses": 18912,
+     "miss_rate": 0.2620116375727348,
+     "instr_miss_rate": 0.24579691260835732,
+     "data_miss_rate": 0.3149559770726231,
+     "amat": 6.2402327514546965
+    },
+    {
+     "size": 16,
+     "block": 16,
+     "ways": 1,
+     "accesses": 72180,
+     "misses": 16009,
+     "miss_rate": 0.22179274037129398,
+     "instr_miss_rate": 0.20013753913531318,
+     "data_miss_rate": 0.29250132955149794,
+     "amat": 5.43585480742588
+    },
+    {
+     "size": 32,
+     "block": 2,
+     "ways": 1,
+     "accesses": 72180,
+     "misses": 35450,
+     "miss_rate": 0.49113327791632033,
+     "instr_miss_rate": 0.518631123658541,
+     "data_miss_rate": 0.40134727885126753,
+     "amat": 10.822665558326406
+    },
+    {
+     "size": 32,
+     "block": 2,
+     "ways": 2,
+     "accesses": 72180,
+     "misses": 35087,
+     "miss_rate": 0.48610418398448324,
+     "instr_miss_rate": 0.5323488426805654,
+     "data_miss_rate": 0.3351060686639485,
+     "amat": 10.722083679689664
+    },
+    {
+     "size": 32,
+     "block": 2,
+     "ways": 4,
+     "accesses": 72180,
+     "misses": 36084,
+     "miss_rate": 0.4999168744804655,
+     "instr_miss_rate": 0.5397687170856181,
+     "data_miss_rate": 0.36979258996631803,
+     "amat": 10.99833748960931
+    },
+    {
+     "size": 32,
+     "block": 4,
+     "ways": 1,
+     "accesses": 72180,
+     "misses": 26573,
+     "miss_rate": 0.36814907176503187,
+     "instr_miss_rate": 0.3890909748991078,
+     "data_miss_rate": 0.29976954440702,
+     "amat": 8.362981435300638
+    },
+    {
+     "size": 32,
+     "block": 4,
+     "ways": 2,
+     "accesses": 72180,
+     "misses": 25803,
+     "miss_rate": 0.35748129675810475,
+     "instr_miss_rate": 0.3847838282932479,
+     "data_miss_rate": 0.2683330378774449,
+     "amat": 8.149625935162096
+    },
+    {
+     "size": 32,
+     "block": 4,
+     "ways": 4,
+     "accesses": 72180,
+     "misses": 25471,
+     "miss_rate": 0.3528816846771959,
+     "instr_miss_rate": 0.3776354127078922,
+     "data_miss_rate": 0.2720557820717367,
+     "amat": 8.057633693543917
+    },
+    {
+     "size": 32,
+     "block": 8,
+     "ways": 1,
+     "accesses": 72180,
+     "misses": 16815,
+     "miss_rate": 0.23295926849542808,
+     "instr_miss_rate": 0.22505745878350256,
+     "data_miss_rate": 0.25876026709212313,
+     "amat": 5.6591853699085615
+    },
+    {
+     "size": 32,
+     "block": 8,
+     "ways": 2,
+     "accesses": 72180,
+     "misses": 16316,
+     "miss_rate": 0.22604599612080908,
+     "instr_miss_rate": 0.22261432940622908,
+     "data_miss_rate": 0.2372510784139928,
+     "amat": 5.520919922416182
+    },
+    {
+     "size": 32,
+     "block": 8,
+     "ways": 4,
+     "accesses": 72180,
+     "misses": 16540,
+     "miss_rate": 0.22914934885009697,
+     "instr_miss_rate": 0.23046853792279712,
+     "data_miss_rate": 0.2248419310996868,
+     "amat": 5.582986977001939
+    },
+    {
+     "size": 32,
+     "block": 16,
+     "ways": 1,
+     "accesses": 72180,
+     "misses": 12915,
+     "miss_rate": 0.178927680798005,
+     "instr_miss_rate": 0.15838717266590657,
+     "data_miss_rate": 0.24599657271169414,
+     "amat": 4.5785536159601
+    },
+    {
+     "size": 32,
+     "block": 16,
+     "ways": 2,
+     "accesses": 72180,
+     "misses": 12078,
+     "miss_rate": 0.16733167082294265,
+     "instr_miss_rate": 0.14186437917367936,
+     "data_miss_rate": 0.25048750221591914,
+     "amat": 4.346633416458853
+    },
+    {
+     "size": 64,
+     "block": 2,
+     "ways": 1,
+     "accesses": 72180,
+     "misses": 27418,
+     "miss_rate": 0.3798559157661402,
+     "instr_miss_rate": 0.3881680149121378,
+     "data_miss_rate": 0.3527152396147255,
+     "amat": 8.597118315322804
+    },
+    {
+     "size": 64,
+     "block": 2,
+     "ways": 2,
+     "accesses": 72180,
+     "misses": 27709,
+     "miss_rate": 0.3838875034635633,
+     "instr_miss_rate": 0.41607398157699477,
+     "data_miss_rate": 0.27879217632807424,
+     "amat": 8.677750069271266
+    },
+    {
+     "size": 64,
+     "block": 2,
+     "ways": 4,
+     "accesses": 72180,
+     "misses": 22257,
+     "miss_rate": 0.30835411471321694,
+     "instr_miss_rate": 0.320502379788986,
+     "data_miss_rate": 0.2686875849435679,
+     "amat": 7.167082294264339
+    },
+    {
+     "size": 64,
+     "block": 4,
+     "ways": 1,
+     "accesses": 72180,
+     "misses": 20155,
+     "miss_rate": 0.2792324743696315,
+     "instr_miss_rate": 0.2891941292505927,
+     "data_miss_rate": 0.2467056668439402,
+     "amat": 6.58464948739263
+    },
+    {
+     "size": 64,
+     "block": 4,
+     "ways": 2,
+     "accesses": 72180,
+     "misses": 20789,
+     "miss_rate": 0.2880160709337767,
+     "instr_miss_rate": 0.32381417738929,
+     "data_miss_rate": 0.1711280505820481,
+     "amat": 6.760321418675534
+    },
+    {
+     "size": 64,
+     "block": 4,
+     "ways": 4,
+     "accesses": 72180,
+     "misses": 22486,
+     "miss_rate": 0.3115267387087836,
+     "instr_miss_rate": 0.35660640280869393,
+     "data_miss_rate": 0.1643325651480234,
+     "amat": 7.2305347741756725
+    },
+    {
+     "size": 64,
+     "block": 8,
+     "ways": 1,
+     "accesses": 72180,
+     "misses": 12584,
+     "miss_rate": 0.1743419229703519,
+     "instr_miss_rate": 0.16622328392782815,
+     "data_miss_rate": 0.20085091295869525,
+     "amat": 4.486838459407037
+    },
+    {
+     "size": 64,
+     "block": 8,
+     "ways": 2,
+     "accesses": 72180,
+     "misses": 12792,
+     "miss_rate": 0.1772236076475478,
+     "instr_miss_rate": 0.1959389760573321,
+     "data_miss_rate": 0.11611416415529162,
+     "amat": 4.544472152950956
+    },
+    {
+     "size": 64,
+     "block": 8,
+     "ways": 4,
+     "accesses": 72180,
+     "misses": 12525,
+     "miss_rate": 0.17352452202826268,
+     "instr_miss_rate": 0.19179470474329044,
+     "data_miss_rate": 0.1138686994031791,
+     "amat": 4.4704904405652535
+    },
+    {
+     "size": 64,
+     "block": 16,
+     "ways": 1,
+     "accesses": 72180,
+     "misses": 9416,
+     "miss_rate": 0.13045164865613743,
+     "instr_miss_rate": 0.11613008306639883,
+     "data_miss_rate": 0.17721444188382673,
+     "amat": 3.6090329731227486
+    },
+    {
+     "size": 64,
+     "block": 16,
+     "ways": 2,
+     "accesses": 72180,
+     "misses": 9251,
+     "miss_rate": 0.12816569686893878,
+     "instr_miss_rate": 0.11810268382286407,
+     "data_miss_rate": 0.1610234591975418,
+     "amat": 3.5633139373787754
+    },
+    {
+     "size": 64,
+     "block": 16,
+     "ways": 4,
+     "accesses": 72180,
+     "misses": 9320,
+     "miss_rate": 0.12912164034358548,
+     "instr_miss_rate": 0.11774073872993467,
+     "data_miss_rate": 0.16628257401170005,
+     "amat": 3.5824328068717097
+    },
+    {
+     "size": 128,
+     "block": 2,
+     "ways": 1,
+     "accesses": 72180,
+     "misses": 16983,
+     "miss_rate": 0.235286783042394,
+     "instr_miss_rate": 0.22062363139511737,
+     "data_miss_rate": 0.2831649234769249,
+     "amat": 5.70573566084788
+    },
+    {
+     "size": 128,
+     "block": 2,
+     "ways": 2,
+     "accesses": 72180,
+     "misses": 16103,
+     "miss_rate": 0.22309504017733445,
+     "instr_miss_rate": 0.21488680167218632,
+     "data_miss_rate": 0.24989659043904744,
+     "amat": 5.461900803546689
+    },
+    {
+     "size": 128,
+     "block": 2,
+     "ways": 4,
+     "accesses": 72180,
+     "misses": 16842,
+     "miss_rate": 0.23333333333333334,
+     "instr_miss_rate": 0.22789872776299835,
+     "data_miss_rate": 0.25107841399279085,
+     "amat": 5.666666666666667
+    },
+    {
+     "size": 128,
+     "block": 4,
+     "ways": 1,
+     "accesses": 72180,
+     "misses": 10452,
+     "miss_rate": 0.14480465502909393,
+     "instr_miss_rate": 0.1331053079247878,
+     "data_miss_rate": 0.18300537729716954,
+     "amat": 3.8960931005818784
+    },
+    {
+     "size": 128,
+     "block": 4,
+     "ways": 2,
+     "accesses": 72180,
+     "misses": 9807,
+     "miss_rate": 0.1358686616791355,
+     "instr_miss_rate": 0.13192898637276726,
+     "data_miss_rate": 0.14873249423861018,
+     "amat": 3.71737323358271
+    },
+    {
+     "size": 128,
+     "block": 4,
+     "ways": 4,
+     "accesses": 72180,
+     "misses": 9989,
+     "miss_rate": 0.1383901357716819,
+     "instr_miss_rate": 0.13509600593589952,
+     "data_miss_rate": 0.14914613248242037,
+     "amat": 3.767802715433638
+    },
+    {
+     "size": 128,
+     "block": 8,
+     "ways": 1,
+     "accesses": 72180,
+     "misses": 6604,
+     "miss_rate": 0.09149348850096979,
+     "instr_miss_rate": 0.07892212751325624,
+     "data_miss_rate": 0.13254151155232524,
+     "amat": 2.8298697700193958
+    },
+    {
+     "size": 128,
+     "block": 8,
+     "ways": 2,
+     "accesses": 72180,
+     "misses": 5553,
+     "miss_rate": 0.07693266832917706,
+     "instr_miss_rate": 0.07146605859891055,
+     "data_miss_rate": 0.09478224901022278,
+     "amat": 2.5386533665835413
+    },
+    {
+     "size": 128,
+     "block": 8,
+     "ways": 4,
+     "accesses": 72180,
+     "misses": 5588,
+     "miss_rate": 0.07741756719312828,
+     "instr_miss_rate": 0.07240711584052699,
+     "data_miss_rate": 0.09377769898954086,
+     "amat": 2.548351343862566
+    },
+    {
+     "size": 128,
+     "block": 16,
+     "ways": 1,
+     "accesses": 72180,
+     "misses": 4621,
+     "miss_rate": 0.06402050429481851,
+     "instr_miss_rate": 0.052482038474763376,
+     "data_miss_rate": 0.10169591679962181,
+     "amat": 2.2804100858963703
+    },
+    {
+     "size": 128,
+     "block": 16,
+     "ways": 2,
+     "accesses": 72180,
+     "misses": 3522,
+     "miss_rate": 0.04879467996674979,
+     "instr_miss_rate": 0.04442876015708417,
+     "data_miss_rate": 0.06305028659221178,
+     "amat": 1.975893599334996
+    },
+    {
+     "size": 128,
+     "block": 16,
+     "ways": 4,
+     "accesses": 72180,
+     "misses": 3367,
+     "miss_rate": 0.04664727071210862,
+     "instr_miss_rate": 0.042546645673851274,
+     "data_miss_rate": 0.06003663653016605,
+     "amat": 1.9329454142421723
+    },
+    {
+     "size": 256,
+     "block": 2,
+     "ways": 1,
+     "accesses": 72180,
+     "misses": 13226,
+     "miss_rate": 0.18323635356054307,
+     "instr_miss_rate": 0.16618708941853522,
+     "data_miss_rate": 0.2389056313892336,
+     "amat": 4.664727071210861
+    },
+    {
+     "size": 256,
+     "block": 2,
+     "ways": 2,
+     "accesses": 72180,
+     "misses": 12938,
+     "miss_rate": 0.17924632862288722,
+     "instr_miss_rate": 0.16604231138136344,
+     "data_miss_rate": 0.22236010163682562,
+     "amat": 4.584926572457745
+    },
+    {
+     "size": 256,
+     "block": 2,
+     "ways": 4,
+     "accesses": 72180,
+     "misses": 12268,
+     "miss_rate": 0.16996397894153506,
+     "instr_miss_rate": 0.16111985811752358,
+     "data_miss_rate": 0.19884181291733144,
+     "amat": 4.399279578830701
+    },
+    {
+     "size": 256,
+     "block": 4,
+     "ways": 1,
+     "accesses": 72180,
+     "misses": 7750,
+     "miss_rate": 0.10737046273205875,
+     "instr_miss_rate": 0.09580686609841287,
+     "data_miss_rate": 0.14512793239969274,
+     "amat": 3.147409254641175
+    },
+    {
+     "size": 256,
+     "block": 4,
+     "ways": 2,
+     "accesses": 72180,
+     "misses": 7781,
+     "miss_rate": 0.10779994458298697,
+     "instr_miss_rate": 0.09955299781023219,
+     "data_miss_rate": 0.13472788512675057,
+     "amat": 3.1559988916597392
+    },
+    {
+     "size": 256,
+     "block": 4,
+     "ways": 4,
+     "accesses": 72180,
+     "misses": 7787,
+     "miss_rate": 0.10788307010252147,
+     "instr_miss_rate": 0.10319054599417268,
+     "data_miss_rate": 0.12320510547775217,
+     "amat": 3.1576614020504294
+    },
+    {
+     "size": 256,
+     "block": 8,
+     "ways": 1,
+     "accesses": 72180,
+     "misses": 4931,
+     "miss_rate": 0.06831532280410085,
+     "instr_miss_rate": 0.05758546428506796,
+     "data_miss_rate": 0.10335046977486262,
+     "amat": 2.3663064560820173
+    },
+    {
+     "size": 256,
+     "block": 8,
+     "ways": 2,
+     "accesses": 72180,
+     "misses": 4392,
+     "miss_rate": 0.06084788029925187,
+     "instr_miss_rate": 0.05400220786506687,
+     "data_miss_rate": 0.0832003781835372,
+     "amat": 2.2169576059850375
+    },
+    {
+     "size": 256,
+     "block": 8,
+     "ways": 4,
+     "accesses": 72180,
+     "misses": 4447,
+     "miss_rate": 0.061609864228318094,
+     "instr_miss_rate": 0.05624626744122917,
+     "data_miss_rate": 0.07912308692312238,
+     "amat": 2.232197284566362
+    },
+    {
+     "size": 256,
+     "block": 16,
+     "ways": 1,
+     "accesses": 72180,
+     "misses": 3267,
+     "miss_rate": 0.04526184538653367,
+     "instr_miss_rate": 0.036846010460213185,
+     "data_miss_rate": 0.07274123973290787,
+     "amat": 1.9052369077306732
+    },
+    {
+     "size": 256,
+     "block": 16,
+     "ways": 2,
+     "accesses": 72180,
+     "misses": 2608,
+     "miss_rate": 0.03613189249099474,
+     "instr_miss_rate": 0.031706390140615666,
+     "data_miss_rate": 0.050582048100218636,
+     "amat": 1.7226378498198947
+    },
+    {
+     "size": 256,
+     "block": 16,
+     "ways": 4,
+     "accesses": 72180,
+     "misses": 2567,
+     "miss_rate": 0.03556386810750901,
+     "instr_miss_rate": 0.032846517183343284,
+     "data_miss_rate": 0.04443656562075282,
+     "amat": 1.71127736215018
+    },
+    {
+     "size": 512,
+     "block": 2,
+     "ways": 1,
+     "accesses": 72180,
+     "misses": 9239,
+     "miss_rate": 0.12799944582986977,
+     "instr_miss_rate": 0.10688238594205259,
+     "data_miss_rate": 0.19695089523134196,
+     "amat": 3.5599889165973955
+    },
+    {
+     "size": 512,
+     "block": 2,
+     "ways": 2,
+     "accesses": 72180,
+     "misses": 6898,
+     "miss_rate": 0.09556663895816016,
+     "instr_miss_rate": 0.0780353620355792,
+     "data_miss_rate": 0.152809785499025,
+     "amat": 2.911332779163203
+    },
+    {
+     "size": 512,
+     "block": 2,
+     "ways": 4,
+     "accesses": 72180,
+     "misses": 6108,
+     "miss_rate": 0.08462177888611803,
+     "instr_miss_rate": 0.06661599435365655,
+     "data_miss_rate": 0.14341428824676475,
+     "amat": 2.6924355777223608
+    },
+    {
+     "size": 512,
+     "block": 4,
+     "ways": 1,
+     "accesses": 72180,
+     "misses": 5646,
+     "miss_rate": 0.07822111388196176,
+     "instr_miss_rate": 0.0653129920191107,
+     "data_miss_rate": 0.12036872894876795,
+     "amat": 2.564422277639235
+    },
+    {
+     "size": 512,
+     "block": 4,
+     "ways": 2,
+     "accesses": 72180,
+     "misses": 3909,
+     "miss_rate": 0.05415627597672486,
+     "instr_miss_rate": 0.044519246430316524,
+     "data_miss_rate": 0.08562311646871122,
+     "amat": 2.083125519534497
+    },
+    {
+     "size": 512,
+     "block": 4,
+     "ways": 4,
+     "accesses": 72180,
+     "misses": 3647,
+     "miss_rate": 0.05052646162371848,
+     "instr_miss_rate": 0.040646433935971914,
+     "data_miss_rate": 0.082786739939727,
+     "amat": 2.0105292324743695
+    },
+    {
+     "size": 512,
+     "block": 8,
+     "ways": 1,
+     "accesses": 72180,
+     "misses": 3653,
+     "miss_rate": 0.050609587143252976,
+     "instr_miss_rate": 0.04044736413486074,
+     "data_miss_rate": 0.08379128996040891,
+     "amat": 2.0121917428650598
+    },
+    {
+     "size": 512,
+     "block": 8,
+     "ways": 2,
+     "accesses": 72180,
+     "misses": 2432,
+     "miss_rate": 0.03369354391798282,
+     "instr_miss_rate": 0.02767070235445283,
+     "data_miss_rate": 0.05335933345151569,
+     "amat": 1.6738708783596565
+    },
+    {
+     "size": 512,
+     "block": 8,
+     "ways": 4,
+     "accesses": 72180,
+     "misses": 2328,
+     "miss_rate": 0.03225270157938487,
+     "instr_miss_rate": 0.026802034131422264,
+     "data_miss_rate": 0.0500502275010341,
+     "amat": 1.6450540315876974
+    },
+    {
+     "size": 512,
+     "block": 16,
+     "ways": 1,
+     "accesses": 72180,
+     "misses": 2342,
+     "miss_rate": 0.032446661124965366,
+     "instr_miss_rate": 0.025806685125866407,
+     "data_miss_rate": 0.05412751876144892,
+     "amat": 1.6489332224993074
+    },
+    {
+     "size": 512,
+     "block": 16,
+     "ways": 2,
+     "accesses": 72180,
+     "misses": 1414,
+     "miss_rate": 0.019589914103629813,
+     "instr_miss_rate": 0.01664947427475252,
+     "data_miss_rate": 0.029191041777462626,
+     "amat": 1.3917982820725963
+    },
+    {
+     "size": 512,
+     "block": 16,
+     "ways": 4,
+     "accesses": 72180,
+     "misses": 1383,
+     "miss_rate": 0.01916043225270158,
+     "instr_miss_rate": 0.017156197404853683,
+     "data_miss_rate": 0.025704662293919517,
+     "amat": 1.3832086450540317
+    }
+   ],
+   "best": {
+    "size": 512,
+    "block": 16,
+    "ways": 2,
+    "accesses": 72180,
+    "misses": 1414,
+    "miss_rate": 0.019589914103629813,
+    "instr_miss_rate": 0.01664947427475252,
+    "data_miss_rate": 0.029191041777462626,
+    "amat": 1.3917982820725963
+   }
+  },
+  "slipperyslope.ch8": {
+   "mode": "scripted",
+   "frames": 7200,
+   "mix": {
+    "total": 52892,
+    "by_group": {
+     "arithmetic/logic": 17916,
+     "data transfer": 21482,
+     "control": 13494
+    },
+    "share": {
+     "arithmetic/logic": 0.3387279739847236,
+     "data transfer": 0.4061483778265144,
+     "control": 0.255123648188762
+    },
+    "top": [
+     [
+      "1NNN",
+      5826
+     ],
+     [
+      "ANNN",
+      5300
+     ],
+     [
+      "3XNN",
+      5148
+     ],
+     [
+      "6XNN",
+      5141
+     ],
+     [
+      "FX1E",
+      4971
+     ],
+     [
+      "8XYE",
+      4266
+     ],
+     [
+      "DXYN",
+      4152
+     ],
+     [
+      "8XY4",
+      4054
+     ],
+     [
+      "8XY0",
+      3814
+     ],
+     [
+      "7XNN",
+      3334
+     ]
+    ],
+    "by_pattern": {
+     "1NNN": 5826,
+     "2NNN": 67,
+     "00E0": 35,
+     "ANNN": 5300,
+     "6XNN": 5141,
+     "DXYN": 4152,
+     "7XNN": 3334,
+     "3XNN": 5148,
+     "FX1E": 4971,
+     "FX65": 1455,
+     "8XY0": 3814,
+     "8XYE": 4266,
+     "8XY4": 4054,
+     "00EE": 67,
+     "EX9E": 832,
+     "FX55": 410,
+     "8XY7": 357,
+     "4XNN": 1347,
+     "8XY3": 490,
+     "8XY1": 245,
+     "8XY5": 196,
+     "FX07": 867,
+     "FX15": 307,
+     "FX29": 1,
+     "CXNN": 3,
+     "EXA1": 207
+    }
+   },
+   "cpi": {
+    "instructions": 52892,
+    "cycles": 95991,
+    "cycles_by_group": {
+     "arithmetic/logic": 17916,
+     "data transfer": 50953,
+     "control": 27122
+    },
+    "cpi": 1.8148491265219693,
+    "clock_hz": 1000000,
+    "cpu_time_s": 0.09599099999999999
+   },
+   "pipe": {
+    "instructions": 52892,
+    "fill_cycles": 4,
+    "taken_jumps": 5826,
+    "taken_skips": 1947,
+    "taken_calls_returns": 134,
+    "control_stalls": 15814,
+    "load_use_stalls": 750,
+    "total_cycles": 69460,
+    "cpi": 1.3132420781970808,
+    "cpu_time_s": 0.06946
+   },
+   "locality": {
+    "accesses": 82363,
+    "footprint_bytes": 1199,
+    "instr_footprint_bytes": 886,
+    "data_footprint_bytes": 313,
+    "median_reuse_interval": 118,
+    "reused_within_64": 0.25659580151281525,
+    "sequential_fetch_share": 0.8504877864327308,
+    "near_block_share": 0.9102509622039022
+   },
+   "sweep": [
+    {
+     "size": 16,
+     "block": 2,
+     "ways": 1,
+     "accesses": 82363,
+     "misses": 64995,
+     "miss_rate": 0.7891286135764846,
+     "instr_miss_rate": 0.9511268244725101,
+     "data_miss_rate": 0.49838824607241017,
+     "amat": 16.78257227152969
+    },
+    {
+     "size": 16,
+     "block": 2,
+     "ways": 2,
+     "accesses": 82363,
+     "misses": 63266,
+     "miss_rate": 0.7681361776525867,
+     "instr_miss_rate": 0.956250472661272,
+     "data_miss_rate": 0.4305249228054698,
+     "amat": 16.362723553051733
+    },
+    {
+     "size": 16,
+     "block": 2,
+     "ways": 4,
+     "accesses": 82363,
+     "misses": 62972,
+     "miss_rate": 0.7645666136493329,
+     "instr_miss_rate": 0.9478938213718521,
+     "data_miss_rate": 0.43554680872722334,
+     "amat": 16.291332272986658
+    },
+    {
+     "size": 16,
+     "block": 4,
+     "ways": 1,
+     "accesses": 82363,
+     "misses": 42609,
+     "miss_rate": 0.5173318116144385,
+     "instr_miss_rate": 0.5997315283974892,
+     "data_miss_rate": 0.36944793186522346,
+     "amat": 11.34663623228877
+    },
+    {
+     "size": 16,
+     "block": 4,
+     "ways": 2,
+     "accesses": 82363,
+     "misses": 40462,
+     "miss_rate": 0.4912642812913566,
+     "instr_miss_rate": 0.5722793617182182,
+     "data_miss_rate": 0.34586542702996165,
+     "amat": 10.825285625827131
+    },
+    {
+     "size": 16,
+     "block": 4,
+     "ways": 4,
+     "accesses": 82363,
+     "misses": 41190,
+     "miss_rate": 0.5001032016803661,
+     "instr_miss_rate": 0.5613514331089768,
+     "data_miss_rate": 0.39018017712327374,
+     "amat": 11.002064033607322
+    },
+    {
+     "size": 16,
+     "block": 8,
+     "ways": 1,
+     "accesses": 82363,
+     "misses": 30522,
+     "miss_rate": 0.3705790221337251,
+     "instr_miss_rate": 0.3908152461619905,
+     "data_miss_rate": 0.33426079875131487,
+     "amat": 8.411580442674502
+    },
+    {
+     "size": 16,
+     "block": 8,
+     "ways": 2,
+     "accesses": 82363,
+     "misses": 30127,
+     "miss_rate": 0.36578317934023774,
+     "instr_miss_rate": 0.384538304469485,
+     "data_miss_rate": 0.3321231040684062,
+     "amat": 8.315663586804755
+    },
+    {
+     "size": 16,
+     "block": 16,
+     "ways": 1,
+     "accesses": 82363,
+     "misses": 24981,
+     "miss_rate": 0.30330366790913393,
+     "instr_miss_rate": 0.31244800726007715,
+     "data_miss_rate": 0.28689219911099045,
+     "amat": 7.0660733581826785
+    },
+    {
+     "size": 32,
+     "block": 2,
+     "ways": 1,
+     "accesses": 82363,
+     "misses": 62386,
+     "miss_rate": 0.7574517683911465,
+     "instr_miss_rate": 0.9316153671632761,
+     "data_miss_rate": 0.44487801567642765,
+     "amat": 16.14903536782293
+    },
+    {
+     "size": 32,
+     "block": 2,
+     "ways": 2,
+     "accesses": 82363,
+     "misses": 61123,
+     "miss_rate": 0.7421172128261476,
+     "instr_miss_rate": 0.9389132572033578,
+     "data_miss_rate": 0.3889247056428353,
+     "amat": 15.842344256522953
+    },
+    {
+     "size": 32,
+     "block": 2,
+     "ways": 4,
+     "accesses": 82363,
+     "misses": 61659,
+     "miss_rate": 0.7486249893762976,
+     "instr_miss_rate": 0.9453981698555547,
+     "data_miss_rate": 0.3954735163380951,
+     "amat": 15.972499787525953
+    },
+    {
+     "size": 32,
+     "block": 4,
+     "ways": 1,
+     "accesses": 82363,
+     "misses": 39762,
+     "miss_rate": 0.4827653193788473,
+     "instr_miss_rate": 0.577743326022839,
+     "data_miss_rate": 0.3123070136744596,
+     "amat": 10.655306387576946
+    },
+    {
+     "size": 32,
+     "block": 4,
+     "ways": 2,
+     "accesses": 82363,
+     "misses": 37148,
+     "miss_rate": 0.4510277673227056,
+     "instr_miss_rate": 0.5538455721092037,
+     "data_miss_rate": 0.2664992704692749,
+     "amat": 10.020555346454112
+    },
+    {
+     "size": 32,
+     "block": 4,
+     "ways": 4,
+     "accesses": 82363,
+     "misses": 37312,
+     "miss_rate": 0.45301895268506487,
+     "instr_miss_rate": 0.55632231717462,
+     "data_miss_rate": 0.2676190153031794,
+     "amat": 10.060379053701297
+    },
+    {
+     "size": 32,
+     "block": 8,
+     "ways": 1,
+     "accesses": 82363,
+     "misses": 26888,
+     "miss_rate": 0.3264572684336413,
+     "instr_miss_rate": 0.357539892611359,
+     "data_miss_rate": 0.2706728648501917,
+     "amat": 7.529145368672826
+    },
+    {
+     "size": 32,
+     "block": 8,
+     "ways": 2,
+     "accesses": 82363,
+     "misses": 22223,
+     "miss_rate": 0.2698177579738475,
+     "instr_miss_rate": 0.31002798154730393,
+     "data_miss_rate": 0.19765192901496387,
+     "amat": 6.39635515947695
+    },
+    {
+     "size": 32,
+     "block": 8,
+     "ways": 4,
+     "accesses": 82363,
+     "misses": 22253,
+     "miss_rate": 0.2701819991986693,
+     "instr_miss_rate": 0.30687060425017015,
+     "data_miss_rate": 0.20433646635675748,
+     "amat": 6.403639983973386
+    },
+    {
+     "size": 32,
+     "block": 16,
+     "ways": 1,
+     "accesses": 82363,
+     "misses": 20702,
+     "miss_rate": 0.25135072787538093,
+     "instr_miss_rate": 0.2548022385237843,
+     "data_miss_rate": 0.24515625530182214,
+     "amat": 6.027014557507618
+    },
+    {
+     "size": 32,
+     "block": 16,
+     "ways": 2,
+     "accesses": 82363,
+     "misses": 19947,
+     "miss_rate": 0.24218399038403166,
+     "instr_miss_rate": 0.23196324585948724,
+     "data_miss_rate": 0.26052729802178415,
+     "amat": 5.843679807680633
+    },
+    {
+     "size": 64,
+     "block": 2,
+     "ways": 1,
+     "accesses": 82363,
+     "misses": 51144,
+     "miss_rate": 0.6209584400762478,
+     "instr_miss_rate": 0.7488656129471376,
+     "data_miss_rate": 0.39140171694207865,
+     "amat": 13.419168801524956
+    },
+    {
+     "size": 64,
+     "block": 2,
+     "ways": 2,
+     "accesses": 82363,
+     "misses": 51551,
+     "miss_rate": 0.6258999793596639,
+     "instr_miss_rate": 0.7845609922105422,
+     "data_miss_rate": 0.3411489260629093,
+     "amat": 13.517999587193279
+    },
+    {
+     "size": 64,
+     "block": 2,
+     "ways": 4,
+     "accesses": 82363,
+     "misses": 54701,
+     "miss_rate": 0.6641453079659556,
+     "instr_miss_rate": 0.8506390380397791,
+     "data_miss_rate": 0.3294425027993621,
+     "amat": 14.282906159319111
+    },
+    {
+     "size": 64,
+     "block": 4,
+     "ways": 1,
+     "accesses": 82363,
+     "misses": 33570,
+     "miss_rate": 0.40758593057562253,
+     "instr_miss_rate": 0.48288966195265826,
+     "data_miss_rate": 0.27243731125513215,
+     "amat": 9.15171861151245
+    },
+    {
+     "size": 64,
+     "block": 4,
+     "ways": 2,
+     "accesses": 82363,
+     "misses": 32662,
+     "miss_rate": 0.39656156283768196,
+     "instr_miss_rate": 0.49285336156696663,
+     "data_miss_rate": 0.22374537681110243,
+     "amat": 8.93123125675364
+    },
+    {
+     "size": 64,
+     "block": 4,
+     "ways": 4,
+     "accesses": 82363,
+     "misses": 34893,
+     "miss_rate": 0.4236489685902651,
+     "instr_miss_rate": 0.5381343114270589,
+     "data_miss_rate": 0.21818058430321333,
+     "amat": 9.472979371805302
+    },
+    {
+     "size": 64,
+     "block": 8,
+     "ways": 1,
+     "accesses": 82363,
+     "misses": 22400,
+     "miss_rate": 0.27196678120029627,
+     "instr_miss_rate": 0.3025221205475308,
+     "data_miss_rate": 0.21712870279257576,
+     "amat": 6.439335624005926
+    },
+    {
+     "size": 64,
+     "block": 8,
+     "ways": 2,
+     "accesses": 82363,
+     "misses": 20168,
+     "miss_rate": 0.24486723407355243,
+     "instr_miss_rate": 0.29044089843454585,
+     "data_miss_rate": 0.16307556581045773,
+     "amat": 5.897344681471049
+    },
+    {
+     "size": 64,
+     "block": 8,
+     "ways": 4,
+     "accesses": 82363,
+     "misses": 20891,
+     "miss_rate": 0.25364544759175844,
+     "instr_miss_rate": 0.3043749527338728,
+     "data_miss_rate": 0.16260052254758917,
+     "amat": 6.072908951835169
+    },
+    {
+     "size": 64,
+     "block": 16,
+     "ways": 1,
+     "accesses": 82363,
+     "misses": 16744,
+     "miss_rate": 0.20329516894722144,
+     "instr_miss_rate": 0.2095969144672162,
+     "data_miss_rate": 0.19198534152217434,
+     "amat": 5.065903378944428
+    },
+    {
+     "size": 64,
+     "block": 16,
+     "ways": 2,
+     "accesses": 82363,
+     "misses": 13398,
+     "miss_rate": 0.16267013100542718,
+     "instr_miss_rate": 0.17501701580579293,
+     "data_miss_rate": 0.14051101082420006,
+     "amat": 4.2534026201085435
+    },
+    {
+     "size": 64,
+     "block": 16,
+     "ways": 4,
+     "accesses": 82363,
+     "misses": 13366,
+     "miss_rate": 0.16228160703228392,
+     "instr_miss_rate": 0.17501701580579293,
+     "data_miss_rate": 0.139425197651929,
+     "amat": 4.245632140645679
+    },
+    {
+     "size": 128,
+     "block": 2,
+     "ways": 1,
+     "accesses": 82363,
+     "misses": 41654,
+     "miss_rate": 0.5057367992909437,
+     "instr_miss_rate": 0.6269379112153066,
+     "data_miss_rate": 0.2882155339146958,
+     "amat": 11.114735985818875
+    },
+    {
+     "size": 128,
+     "block": 2,
+     "ways": 2,
+     "accesses": 82363,
+     "misses": 41970,
+     "miss_rate": 0.5095734735257337,
+     "instr_miss_rate": 0.635975194736444,
+     "data_miss_rate": 0.28271860473007365,
+     "amat": 11.191469470514674
+    },
+    {
+     "size": 128,
+     "block": 2,
+     "ways": 4,
+     "accesses": 82363,
+     "misses": 41879,
+     "miss_rate": 0.5084686084771074,
+     "instr_miss_rate": 0.6435566815397413,
+     "data_miss_rate": 0.2660242272064063,
+     "amat": 11.169372169542148
+    },
+    {
+     "size": 128,
+     "block": 4,
+     "ways": 1,
+     "accesses": 82363,
+     "misses": 27706,
+     "miss_rate": 0.33638891249711644,
+     "instr_miss_rate": 0.4204416546925811,
+     "data_miss_rate": 0.185538325811815,
+     "amat": 7.727778249942329
+    },
+    {
+     "size": 128,
+     "block": 4,
+     "ways": 2,
+     "accesses": 82363,
+     "misses": 26415,
+     "miss_rate": 0.3207143984556172,
+     "instr_miss_rate": 0.4000037812901762,
+     "data_miss_rate": 0.17841267686878626,
+     "amat": 7.414287969112344
+    },
+    {
+     "size": 128,
+     "block": 4,
+     "ways": 4,
+     "accesses": 82363,
+     "misses": 25671,
+     "miss_rate": 0.31168121608003596,
+     "instr_miss_rate": 0.3946910685926038,
+     "data_miss_rate": 0.16270231753248957,
+     "amat": 7.233624321600719
+    },
+    {
+     "size": 128,
+     "block": 8,
+     "ways": 1,
+     "accesses": 82363,
+     "misses": 16624,
+     "miss_rate": 0.20183820404793415,
+     "instr_miss_rate": 0.24056568101036074,
+     "data_miss_rate": 0.13233348037053375,
+     "amat": 5.036764080958683
+    },
+    {
+     "size": 128,
+     "block": 8,
+     "ways": 2,
+     "accesses": 82363,
+     "misses": 15625,
+     "miss_rate": 0.18970897126136735,
+     "instr_miss_rate": 0.2248166074264539,
+     "data_miss_rate": 0.1267008245393777,
+     "amat": 4.794179425227346
+    },
+    {
+     "size": 128,
+     "block": 8,
+     "ways": 4,
+     "accesses": 82363,
+     "misses": 15294,
+     "miss_rate": 0.18569017641416655,
+     "instr_miss_rate": 0.2255539590108145,
+     "data_miss_rate": 0.11414610973499373,
+     "amat": 4.71380352828333
+    },
+    {
+     "size": 128,
+     "block": 16,
+     "ways": 1,
+     "accesses": 82363,
+     "misses": 11127,
+     "miss_rate": 0.13509707028641502,
+     "instr_miss_rate": 0.14919080390229147,
+     "data_miss_rate": 0.10980285704590954,
+     "amat": 3.7019414057283004
+    },
+    {
+     "size": 128,
+     "block": 16,
+     "ways": 2,
+     "accesses": 82363,
+     "misses": 10186,
+     "miss_rate": 0.12367203720117043,
+     "instr_miss_rate": 0.13508659154503516,
+     "data_miss_rate": 0.10318618302738285,
+     "amat": 3.4734407440234083
+    },
+    {
+     "size": 128,
+     "block": 16,
+     "ways": 4,
+     "accesses": 82363,
+     "misses": 9992,
+     "miss_rate": 0.1213166106139893,
+     "instr_miss_rate": 0.14183619450956667,
+     "data_miss_rate": 0.08448983746734078,
+     "amat": 3.426332212279786
+    },
+    {
+     "size": 256,
+     "block": 2,
+     "ways": 1,
+     "accesses": 82363,
+     "misses": 30663,
+     "miss_rate": 0.3722909558903877,
+     "instr_miss_rate": 0.4382515314225214,
+     "data_miss_rate": 0.2539106240032574,
+     "amat": 8.445819117807755
+    },
+    {
+     "size": 256,
+     "block": 2,
+     "ways": 2,
+     "accesses": 82363,
+     "misses": 28672,
+     "miss_rate": 0.3481174799363792,
+     "instr_miss_rate": 0.4267185963850866,
+     "data_miss_rate": 0.20705099928743512,
+     "amat": 7.9623495987275845
+    },
+    {
+     "size": 256,
+     "block": 2,
+     "ways": 4,
+     "accesses": 82363,
+     "misses": 29620,
+     "miss_rate": 0.3596275026407489,
+     "instr_miss_rate": 0.4354722831430084,
+     "data_miss_rate": 0.22350785517966815,
+     "amat": 8.192550052814978
+    },
+    {
+     "size": 256,
+     "block": 4,
+     "ways": 1,
+     "accesses": 82363,
+     "misses": 20181,
+     "miss_rate": 0.2450250719376419,
+     "instr_miss_rate": 0.2903652726310217,
+     "data_miss_rate": 0.16365240405822673,
+     "amat": 5.900501438752838
+    },
+    {
+     "size": 256,
+     "block": 4,
+     "ways": 2,
+     "accesses": 82363,
+     "misses": 19585,
+     "miss_rate": 0.23778881293784832,
+     "instr_miss_rate": 0.29548892081978373,
+     "data_miss_rate": 0.13423365342200808,
+     "amat": 5.755776258756966
+    },
+    {
+     "size": 256,
+     "block": 4,
+     "ways": 4,
+     "accesses": 82363,
+     "misses": 20459,
+     "miss_rate": 0.24840037395432416,
+     "instr_miss_rate": 0.31091658473871286,
+     "data_miss_rate": 0.13620168979674935,
+     "amat": 5.968007479086483
+    },
+    {
+     "size": 256,
+     "block": 8,
+     "ways": 1,
+     "accesses": 82363,
+     "misses": 12579,
+     "miss_rate": 0.15272634556779136,
+     "instr_miss_rate": 0.17254027074037662,
+     "data_miss_rate": 0.11716602762037256,
+     "amat": 4.054526911355827
+    },
+    {
+     "size": 256,
+     "block": 8,
+     "ways": 2,
+     "accesses": 82363,
+     "misses": 12227,
+     "miss_rate": 0.14845258186321528,
+     "instr_miss_rate": 0.1804998865612947,
+     "data_miss_rate": 0.09093685317770012,
+     "amat": 3.9690516372643057
+    },
+    {
+     "size": 256,
+     "block": 8,
+     "ways": 4,
+     "accesses": 82363,
+     "misses": 12871,
+     "miss_rate": 0.1562716268227238,
+     "instr_miss_rate": 0.19271345383044694,
+     "data_miss_rate": 0.09086898985443317,
+     "amat": 4.1254325364544755
+    },
+    {
+     "size": 256,
+     "block": 16,
+     "ways": 1,
+     "accesses": 82363,
+     "misses": 8830,
+     "miss_rate": 0.10720833383922393,
+     "instr_miss_rate": 0.11190728276487938,
+     "data_miss_rate": 0.09877506701503172,
+     "amat": 3.1441666767844785
+    },
+    {
+     "size": 256,
+     "block": 16,
+     "ways": 2,
+     "accesses": 82363,
+     "misses": 8370,
+     "miss_rate": 0.10162330172528927,
+     "instr_miss_rate": 0.1189026695908644,
+     "data_miss_rate": 0.07061178785925147,
+     "amat": 3.0324660345057852
+    },
+    {
+     "size": 256,
+     "block": 16,
+     "ways": 4,
+     "accesses": 82363,
+     "misses": 8590,
+     "miss_rate": 0.10429440404064932,
+     "instr_miss_rate": 0.1249527338727974,
+     "data_miss_rate": 0.06721862169590445,
+     "amat": 3.0858880808129863
+    },
+    {
+     "size": 512,
+     "block": 2,
+     "ways": 1,
+     "accesses": 82363,
+     "misses": 21534,
+     "miss_rate": 0.26145235117710625,
+     "instr_miss_rate": 0.2893821371852076,
+     "data_miss_rate": 0.21132638865325235,
+     "amat": 6.229047023542125
+    },
+    {
+     "size": 512,
+     "block": 2,
+     "ways": 2,
+     "accesses": 82363,
+     "misses": 15883,
+     "miss_rate": 0.19284144579483506,
+     "instr_miss_rate": 0.21127958859562884,
+     "data_miss_rate": 0.15975026297037767,
+     "amat": 4.856828915896701
+    },
+    {
+     "size": 512,
+     "block": 2,
+     "ways": 4,
+     "accesses": 82363,
+     "misses": 12770,
+     "miss_rate": 0.15504534803249032,
+     "instr_miss_rate": 0.17617030930953642,
+     "data_miss_rate": 0.1171320959587391,
+     "amat": 4.100906960649806
+    },
+    {
+     "size": 512,
+     "block": 4,
+     "ways": 1,
+     "accesses": 82363,
+     "misses": 13201,
+     "miss_rate": 0.16027828029576388,
+     "instr_miss_rate": 0.17575436739015352,
+     "data_miss_rate": 0.1325031386787011,
+     "amat": 4.205565605915277
+    },
+    {
+     "size": 512,
+     "block": 4,
+     "ways": 2,
+     "accesses": 82363,
+     "misses": 9871,
+     "miss_rate": 0.11984750434054127,
+     "instr_miss_rate": 0.13298797549723965,
+     "data_miss_rate": 0.09626412405415494,
+     "amat": 3.3969500868108256
+    },
+    {
+     "size": 512,
+     "block": 4,
+     "ways": 4,
+     "accesses": 82363,
+     "misses": 7968,
+     "miss_rate": 0.09674246931267681,
+     "instr_miss_rate": 0.11071617635937382,
+     "data_miss_rate": 0.07166366936988905,
+     "amat": 2.9348493862535365
+    },
+    {
+     "size": 512,
+     "block": 8,
+     "ways": 1,
+     "accesses": 82363,
+     "misses": 8039,
+     "miss_rate": 0.09760450687808846,
+     "instr_miss_rate": 0.10207592830673826,
+     "data_miss_rate": 0.0895795867123613,
+     "amat": 2.952090137561769
+    },
+    {
+     "size": 512,
+     "block": 8,
+     "ways": 2,
+     "accesses": 82363,
+     "misses": 6192,
+     "miss_rate": 0.07517938880322475,
+     "instr_miss_rate": 0.0824510322922181,
+     "data_miss_rate": 0.06212887245088392,
+     "amat": 2.503587776064495
+    },
+    {
+     "size": 512,
+     "block": 8,
+     "ways": 4,
+     "accesses": 82363,
+     "misses": 5123,
+     "miss_rate": 0.06220025982540704,
+     "instr_miss_rate": 0.07260077138319594,
+     "data_miss_rate": 0.04353432187574226,
+     "amat": 2.244005196508141
+    },
+    {
+     "size": 512,
+     "block": 16,
+     "ways": 1,
+     "accesses": 82363,
+     "misses": 5420,
+     "miss_rate": 0.06580624795114311,
+     "instr_miss_rate": 0.06537850714663844,
+     "data_miss_rate": 0.06657392012486851,
+     "amat": 2.3161249590228623
+    },
+    {
+     "size": 512,
+     "block": 16,
+     "ways": 2,
+     "accesses": 82363,
+     "misses": 4547,
+     "miss_rate": 0.05520682830882799,
+     "instr_miss_rate": 0.0599145428420177,
+     "data_miss_rate": 0.04675782973092192,
+     "amat": 2.10413656617656
+    },
+    {
+     "size": 512,
+     "block": 16,
+     "ways": 4,
+     "accesses": 82363,
+     "misses": 3836,
+     "miss_rate": 0.046574311280550736,
+     "instr_miss_rate": 0.05596309460788021,
+     "data_miss_rate": 0.029724135590919888,
+     "amat": 1.9314862256110148
+    }
+   ],
+   "best": {
+    "size": 512,
+    "block": 16,
+    "ways": 4,
+    "accesses": 82363,
+    "misses": 3836,
+    "miss_rate": 0.046574311280550736,
+    "instr_miss_rate": 0.05596309460788021,
+    "data_miss_rate": 0.029724135590919888,
+    "amat": 1.9314862256110148
+   }
+  }
+ }
+}
