@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHIP-8 Arcade Day Poster · Team A</title>
+<style>
+  /* ---- THEME: change these to restyle the whole poster ---------------- */
+  :root {
+    --amber: #ffb000;        /* variant sheet: amber on black */
+    --amber-dim: #a87400;
+    --amber-faint: #3a2900;
+    --bg: #000000;
+    --panel: #0d0a03;
+    --text: #f4e6c8;
+    --muted: #b8a684;
+    --mono: "Cascadia Mono", Consolas, "Courier New", monospace;
+    --sans: "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  /* --------------------------------------------------------------------- */
+  @page { size: A3 portrait; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); }
+  body { color: var(--text); font: 11.5pt/1.34 var(--sans);
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .poster { width: 297mm; height: 420mm; padding: 10mm 14mm 7mm; margin: 0 auto;
+            display: grid; grid-template-rows: auto auto 1fr auto; gap: 4mm; overflow: hidden; }
+
+  header { border-bottom: 2px solid var(--amber); padding-bottom: 3.5mm; }
+  .kicker { font: 600 12pt var(--mono); color: var(--amber); letter-spacing: .18em; text-transform: uppercase; }
+  h1 { font: 700 40pt/1.02 var(--mono); color: var(--amber); margin: 1.5mm 0 2mm;
+       text-shadow: 0 0 14px rgba(255,176,0,.35); }
+  h1 small { display: block; font: 400 19pt/1.2 var(--sans); color: var(--text); text-shadow: none; margin-top: 2mm; }
+  .byline { color: var(--muted); font-size: 12pt; }
+
+  h2 { font: 700 13.5pt var(--mono); color: var(--amber); margin: 0 0 2.5mm; letter-spacing: .04em; }
+  h2::before { content: "> "; color: var(--amber-dim); }
+  .panel { background: var(--panel); border: 1px solid var(--amber-faint); border-radius: 3mm; padding: 4mm 5mm; }
+  p { margin: 0 0 2.5mm; }
+  ul { margin: 0; padding-left: 5mm; }
+  li { margin: 0 0 1.8mm; }
+  li::marker { color: var(--amber); }
+  code, .mono { font-family: var(--mono); color: var(--amber); }
+  b, strong { color: var(--amber); font-weight: 700; }
+
+  /* play row */
+  .play { display: grid; grid-template-columns: 1.55fr 1fr; gap: 6mm; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; align-content: center; }
+  figure { margin: 0; }
+  figure img { width: 100%; display: block; border: 2px solid var(--amber-dim); border-radius: 1.5mm;
+               image-rendering: pixelated; box-shadow: 0 0 10px rgba(255,176,0,.18); }
+  figcaption { font: 600 10.5pt var(--mono); color: var(--muted); margin-top: 1.2mm; }
+  figcaption b { color: var(--amber); }
+
+  .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6mm; margin: 1.5mm 0 3mm; }
+  .key { border: 1.5px solid var(--amber); border-radius: 1.5mm; text-align: center; padding: 1.2mm 0 1mm;
+         font: 700 15pt/1 var(--mono); color: var(--amber); }
+  .key span { display: block; font: 600 9pt var(--mono); color: var(--muted); margin-top: 1mm; }
+  .ctrl { font-size: 11.5pt; color: var(--muted); }
+  .ctrl kbd { font: 700 10.5pt var(--mono); color: var(--bg); background: var(--amber);
+              border-radius: 1mm; padding: .3mm 1.6mm; }
+  .also { font-size: 11pt; color: var(--muted); margin-top: 3mm; }
+
+  /* middle */
+  .middle { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; align-content: start; }
+  .arch svg { width: 100%; height: auto; display: block; margin-bottom: 2mm; }
+  .variant .eq { font: 700 13.5pt var(--mono); color: var(--amber); margin: 1mm 0 3mm; }
+  .variant pre { font: 11pt/1.35 var(--mono); color: var(--text); background: #000; border-left: 3px solid var(--amber);
+                 padding: 2.5mm 3.5mm; margin: 2mm 0 0; white-space: pre-wrap; }
+  .tests { display: flex; flex-wrap: wrap; gap: 2mm; margin-top: 2mm; }
+  .tests span { font: 600 10.5pt var(--mono); border: 1px solid var(--amber-dim); border-radius: 5mm;
+                padding: .8mm 3mm; color: var(--text); }
+  .tests span::before { content: "\2713  "; color: var(--amber); }
+
+  /* numbers */
+  .numbers { grid-column: 1 / -1; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin: 0 0 3mm; }
+  .stat { border-top: 3px solid var(--amber); padding-top: 2mm; }
+  .stat .big { font: 700 21pt/1.05 var(--mono); color: var(--amber); }
+  .stat .lbl { font-size: 10pt; color: var(--muted); margin-top: .8mm; line-height: 1.25; }
+  .mix { display: grid; grid-template-columns: 34mm 1fr; gap: 1.6mm 3mm; align-items: center; font-size: 10.5pt;
+         margin-bottom: 3mm; }
+  .mix .name { font: 600 10.5pt var(--mono); color: var(--text); text-align: right; }
+  .bar { display: flex; height: 5.5mm; border-radius: 1mm; overflow: hidden; font: 700 9pt/5.5mm var(--mono); }
+  .bar div { text-align: center; color: #000; }
+  .a { background: var(--amber); } .d { background: #c98a00; } .c { background: #6b5320; color: var(--text) !important; }
+  .legend { font-size: 10pt; color: var(--muted); margin: 0 0 2mm 37mm; }
+  .legend i { display: inline-block; width: 3.2mm; height: 3.2mm; border-radius: .6mm; margin: 0 1.2mm -0.4mm 3mm; }
+  .findings { columns: 2; column-gap: 7mm; font-size: 10.5pt; line-height: 1.3; }
+  .findings li { margin-bottom: 1.2mm; }
+  .findings li { break-inside: avoid; }
+
+  footer { display: flex; justify-content: space-between; align-items: end; border-top: 1px solid var(--amber-faint);
+           padding-top: 3mm; font-size: 10pt; color: var(--muted); }
+  footer .repo { font: 700 12pt var(--mono); color: var(--amber); }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <header>
+    <div class="kicker">COMP 3021 · Computer Architecture · Arcade Day</div>
+    <h1>CHIP-8<small>a 1970s game console, rebuilt from scratch in Python</small></h1>
+    <div class="byline">Team A · Kairat Kubatov: CPU, input/output and performance analysis</div>
+  </header>
+
+  <section class="play">
+    <div class="shots">
+      <figure><img src="img/br8kout.png" alt="Br8kout screenshot"><figcaption><b>Br8kout</b> · A/D</figcaption></figure>
+      <figure><img src="img/slipperyslope.png" alt="Slippery Slope screenshot"><figcaption><b>Slippery Slope</b> · WASD</figcaption></figure>
+      <figure><img src="img/down8.png" alt="Down8 screenshot"><figcaption><b>Down8</b> · W start, A/D</figcaption></figure>
+      <figure><img src="img/superpong.png" alt="Super Pong screenshot"><figcaption><b>Super Pong</b> · E start, W/S</figcaption></figure>
+    </div>
+    <div class="panel">
+      <h2>Come and play</h2>
+      <p>The hex keypad sits on the left of your keyboard:</p>
+      <div class="keys">
+        <div class="key">1<span>1</span></div><div class="key">2<span>2</span></div><div class="key">3<span>3</span></div><div class="key">C<span>4</span></div>
+        <div class="key">4<span>Q</span></div><div class="key">5<span>W</span></div><div class="key">6<span>E</span></div><div class="key">D<span>R</span></div>
+        <div class="key">7<span>A</span></div><div class="key">8<span>S</span></div><div class="key">9<span>D</span></div><div class="key">E<span>F</span></div>
+        <div class="key">A<span>Z</span></div><div class="key">0<span>X</span></div><div class="key">B<span>C</span></div><div class="key">F<span>V</span></div>
+      </div>
+      <div class="ctrl"><kbd>P</kbd> pause &nbsp; <kbd>N</kbd> step one instruction &nbsp; <kbd>⌫</kbd> reset &nbsp; <kbd>Esc</kbd> quit</div>
+      <div class="also">Step through a game one instruction at a time and watch the registers in the terminal. Also loaded: Snek, Flight Runner, Mastermind, RPS.</div>
+    </div>
+  </section>
+
+  <section class="middle">
+    <div class="panel arch">
+      <h2>How it works</h2>
+      <svg viewBox="0 0 520 230" role="img" aria-label="Fetch, decode, execute loop between memory, CPU, timers, display and keypad">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#ffb000"/>
+          </marker>
+        </defs>
+        <g font-family="Consolas, monospace" font-size="13" fill="#f4e6c8">
+          <!-- memory map -->
+          <text x="8" y="16" fill="#ffb000" font-weight="700">MEMORY 4 KB</text>
+          <rect x="8" y="24" width="120" height="196" fill="none" stroke="#ffb000" stroke-width="1.5"/>
+          <rect x="8" y="24" width="120" height="22" fill="#3a2900"/>
+          <text x="14" y="39" font-size="11">0x000 reserved</text>
+          <rect x="8" y="46" width="120" height="20" fill="#6b5320"/>
+          <text x="14" y="60" font-size="11">0x050 font 0-F</text>
+          <text x="14" y="84" font-size="11" fill="#b8a684">0x1FF = 1</text>
+          <rect x="8" y="94" width="120" height="126" fill="#1d1500"/>
+          <text x="14" y="112" font-size="11">0x200 game ROM</text>
+          <text x="14" y="128" font-size="11" fill="#b8a684">code + sprites</text>
+          <!-- cpu -->
+          <rect x="200" y="24" width="150" height="122" rx="6" fill="none" stroke="#ffb000" stroke-width="2"/>
+          <text x="212" y="44" fill="#ffb000" font-weight="700">CPU</text>
+          <text x="212" y="66" font-size="12">V0..VF  8-bit</text>
+          <text x="212" y="84" font-size="12">I  PC  16-bit</text>
+          <text x="212" y="102" font-size="12">stack 16 + SP</text>
+          <text x="212" y="126" font-size="11" fill="#b8a684">fetch decode execute</text>
+          <!-- arrows memory <-> cpu -->
+          <line x1="130" y1="70" x2="196" y2="70" stroke="#ffb000" stroke-width="1.6" marker-end="url(#ar)"/>
+          <text x="140" y="63" font-size="10" fill="#b8a684">opcode</text>
+          <line x1="196" y1="110" x2="130" y2="110" stroke="#ffb000" stroke-width="1.6" marker-end="url(#ar)" marker-start="url(#ar)"/>
+          <text x="140" y="128" font-size="10" fill="#b8a684">data</text>
+          <!-- peripherals -->
+          <rect x="400" y="24" width="112" height="44" rx="5" fill="none" stroke="#a87400"/>
+          <text x="410" y="43" font-size="12">display</text>
+          <text x="410" y="60" font-size="11" fill="#b8a684">64x32 XOR</text>
+          <rect x="400" y="80" width="112" height="44" rx="5" fill="none" stroke="#a87400"/>
+          <text x="410" y="99" font-size="12">timers</text>
+          <text x="410" y="116" font-size="11" fill="#b8a684">delay, sound</text>
+          <rect x="400" y="136" width="112" height="44" rx="5" fill="none" stroke="#a87400"/>
+          <text x="410" y="155" font-size="12">keypad</text>
+          <text x="410" y="172" font-size="11" fill="#b8a684">16 keys</text>
+          <line x1="352" y1="46" x2="396" y2="46" stroke="#ffb000" stroke-width="1.4" marker-end="url(#ar)"/>
+          <line x1="352" y1="102" x2="396" y2="102" stroke="#ffb000" stroke-width="1.4" marker-end="url(#ar)" marker-start="url(#ar)"/>
+          <line x1="396" y1="158" x2="352" y2="136" stroke="#ffb000" stroke-width="1.4" marker-end="url(#ar)"/>
+          <!-- frame loop -->
+          <rect x="200" y="168" width="150" height="52" rx="6" fill="#3a2900"/>
+          <text x="212" y="188" font-size="12" fill="#ffb000" font-weight="700">every 1/60 s</text>
+          <text x="212" y="206" font-size="11">11 instr, timers -1</text>
+          <line x1="275" y1="166" x2="275" y2="150" stroke="#ffb000" stroke-width="1.4" marker-end="url(#ar)"/>
+        </g>
+      </svg>
+      <ul>
+        <li>35 standard opcodes in one dispatch table, decoded with shifts and masks (<code>X = op&gt;&gt;8 &amp; 0xF</code>).</li>
+        <li>Sprites are XOR-ed onto the screen. VF = 1 when a lit pixel is erased: free collision detection.</li>
+      </ul>
+    </div>
+
+    <div style="display:grid; gap:5mm; align-content:start">
+      <div class="panel variant">
+        <h2>Our variant: 8XY8 multiply</h2>
+        <div class="eq">VX = low byte of VX × VY<br>VF = high byte</div>
+        <p>25 × 20 = 500 = <code>0x01F4</code> → VX = 244, VF = 1. The demo program prints both on screen.</p>
+        <pre>cpu.register_instruction(
+    "8XY8", mask=0xF00F, match=0x8008,
+    handler=op_8xy8_multiply)</pre>
+      </div>
+      <div class="panel">
+        <h2>Verified</h2>
+        <p>Timendus test suite, checked against saved screens:</p>
+        <div class="tests"><span>IBM logo</span><span>corax+ opcodes</span><span>flags</span><span>quirks</span><span>keypad EX9E</span><span>EXA1</span><span>FX0A</span></div>
+        <p style="margin-top:2.5mm">Plus 94 automated unit tests.</p>
+      </div>
+    </div>
+
+    <div class="panel numbers">
+      <h2>What we measured: 2 minutes of play per game, 1 MHz CPU</h2>
+      <div class="stats">
+        <div class="stat"><div class="big">&lt; 0.1%</div><div class="lbl">of the time the CPU is busy. The 60 Hz timer, not the clock, sets the game's pace.</div></div>
+        <div class="stat"><div class="big">1.81–1.93</div><div class="lbl">cycles per instruction. Jumps cost 2, calls 3, sprites 1 + rows.</div></div>
+        <div class="stat"><div class="big">0.95–1.38×</div><div class="lbl">5-stage pipeline speed-up at the same clock: taken branches eat the gain.</div></div>
+        <div class="stat"><div class="big">AMAT 1.4</div><div class="lbl">Down8 with a 512 B, 16 B-block, 4-way cache (miss penalty 20 cycles).</div></div>
+      </div>
+      <div class="legend"><i class="a"></i>arithmetic/logic <i class="d"></i>data transfer <i class="c"></i>control</div>
+      <div class="mix">
+        <div class="name">Br8kout</div><div class="bar"><div class="a" style="width:9.7%">10%</div><div class="d" style="width:34.3%">34%</div><div class="c" style="width:56%">56%</div></div>
+        <div class="name">Down8</div><div class="bar"><div class="a" style="width:8.5%">8%</div><div class="d" style="width:40.8%">41%</div><div class="c" style="width:50.7%">51%</div></div>
+        <div class="name">Slippery Slope</div><div class="bar"><div class="a" style="width:33.9%">34%</div><div class="d" style="width:40.6%">41%</div><div class="c" style="width:25.5%">26%</div></div>
+      </div>
+      <ul class="findings">
+        <li><b>Temporal locality:</b> Br8kout re-runs one 194-byte loop. 90% of its memory accesses reuse an address from the last 64, so a 256 B cache leaves only 0.04% misses.</li>
+        <li><b>Spatial locality:</b> 85% of Slippery Slope's fetches are simply the next instruction, so 16-byte blocks beat smaller ones in nearly every configuration.</li>
+        <li><b>Control hazards dominate:</b> 2 lost cycles per taken branch outweigh load-use stalls, which cost at most 1.1%.</li>
+        <li><b>Associativity helps little</b> (0.5–3 points). Br8kout at 64 B is even worse with 4-way LRU, because its loop is just larger than the cache.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <div>Games: CHIP-8 Archive (CC0). Test ROMs: Timendus chip8-test-suite. Built with Python + pygame + matplotlib.</div>
+    <div class="repo">github.com/steppekid/Comp_Arch_Final</div>
+  </footer>
+</div>
+</body>
+</html>
