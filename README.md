@@ -7,7 +7,7 @@ A CHIP-8 interpreter in plain Python (3.10+, no dependencies).
 | Milestone | Contents | Verified by |
 |---|---|---|
 | A | Machine state, fetch/decode/execute, `0NNN 00E0 1NNN 6XNN 7XNN ANNN DXYN` | `2-ibm-logo.ch8`, unit tests |
-| B | Full instruction set | `3-corax+.ch8`, `4-flags.ch8` (pending) |
+| B | Full instruction set, frame-based run loop | `3-corax+.ch8`, `4-flags.ch8`, unit tests |
 
 ## Layout
 
