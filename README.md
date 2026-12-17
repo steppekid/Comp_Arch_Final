@@ -61,12 +61,13 @@ Options:
 | `--headless` | no window: run, then print the screen as text |
 
 Games and their controls are listed in [`roms/games/README.md`](roms/games/README.md).
-There are eight CC0 games from the CHIP-8 Archive.
+There are eight CC0 games from the CHIP-8 Archive, plus our own Whack-8XY8, which uses
+the variant instruction.
 
 ## Tests
 
 ```
-py -m unittest discover tests -v           # 94 unit tests (CPU, console, analysis, cache)
+py -m unittest discover tests -v           # 101 unit tests (CPU, console, assembler, analysis, cache)
 py tests/run_test_suite.py --games         # Timendus test ROMs + every game
 ```
 
@@ -97,6 +98,34 @@ The demo program computes 25 × 20 = 500 = `0x01F4`. It draws "244" (the low byt
 ```
 py -m chip8.hexrun --file examples/variant_8xy8.hex
 ```
+
+### Our own game that uses it: Whack-8XY8
+
+```
+py -m chip8 roms/games/whack8xy8.ch8      # W A S D move, E whack
+```
+
+A whack-a-mole on an 8 × 3 grid, written in assembly in
+[`programs/whack8xy8.asm`](programs/whack8xy8.asm). It uses `8XY8` in two ways:
+
+1. **Grid cell to pixel position.** `x = column × 8` and `y = row × 8`, computed every
+   time the cursor or the mole is drawn. This is the same kind of address arithmetic
+   that real games otherwise do with shifts and repeated adds.
+2. **Random number in a range.** `VF = (random byte × N) >> 8` is uniform in
+   `0 … N−1`. That is the *high* byte of the product, which only `8XY8` provides:
+   no retry loop and no division needed.
+
+The game does not run without the variant (`--no-variant` stops it with an unknown-opcode
+error).
+
+To rebuild it after editing the source:
+
+```
+py -m chip8.asm programs/whack8xy8.asm roms/games/whack8xy8.ch8
+```
+
+The assembler (`chip8/asm.py`) uses the classic CHIP-8 mnemonics plus `MUL VX, VY`
+for `8XY8`.
 
 `py -m chip8.hexrun "00E0 A082 6008 6104 D015 120A"` runs any hand-written hex program.
 
@@ -152,6 +181,7 @@ chip8/
   console.py    pygame window, keypad, debug keys (Week 2)
   audio.py      beeper with silent fallback
   variant.py    8XY8 (Team A)
+  asm.py        assembler: py -m chip8.asm SOURCE.asm OUT.ch8
   config.py     every tunable value, variant sheet first
   trace.py      --trace formatting
   cli.py, __main__.py, hexrun.py   command line
@@ -163,7 +193,8 @@ analysis/
   sweep.py      design-space sweep and plots
   locality.py   temporal/spatial locality measurements
   __main__.py   py -m analysis
-roms/           Timendus test ROMs, roms/games/ CHIP-8 Archive games
+programs/       our own CHIP-8 programs in assembly (whack8xy8.asm)
+roms/           Timendus test ROMs, roms/games/ games (archive + ours)
 tests/          unit tests, test-suite runner, golden screens
 examples/       hex test programs
 reports/        performance report, results, traces, figures

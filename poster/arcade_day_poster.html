@@ -188,7 +188,7 @@
       <div class="panel variant">
         <h2>Our variant: 8XY8 multiply</h2>
         <div class="eq">VX = low byte of VX × VY<br>VF = high byte</div>
-        <p>25 × 20 = 500 = <code>0x01F4</code> → VX = 244, VF = 1. The demo program prints both on screen.</p>
+        <p>25 × 20 = 500 = <code>0x01F4</code> → VX = 244, VF = 1. Our game <b style="white-space:nowrap">Whack-8XY8</b> uses it for grid positions and random cells.</p>
         <pre>cpu.register_instruction(
     "8XY8", mask=0xF00F, match=0x8008,
     handler=op_8xy8_multiply)</pre>
@@ -197,7 +197,7 @@
         <h2>Verified</h2>
         <p>Timendus test suite, checked against saved screens:</p>
         <div class="tests"><span>IBM logo</span><span>corax+ opcodes</span><span>flags</span><span>quirks</span><span>keypad EX9E</span><span>EXA1</span><span>FX0A</span></div>
-        <p style="margin-top:2.5mm">Plus 94 automated unit tests.</p>
+        <p style="margin-top:2.5mm">Plus 101 automated unit tests.</p>
       </div>
     </div>
 

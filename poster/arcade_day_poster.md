@@ -10,7 +10,7 @@ COMP 3021 Computer Architecture · Arcade Day · Team A · Kairat Kubatov
 ## Come and play
 
 Br8kout · Down8 · Slippery Slope · Super Pong (+ Snek, Flight Runner, Mastermind, RPS).
-All from the CC0 CHIP-8 Archive.
+All from the CC0 CHIP-8 Archive, plus **Whack-8XY8**, our own game (W A S D move, E whack).
 
 | CHIP-8 keypad | your keyboard |
 |---|---|
@@ -33,11 +33,12 @@ P pause · N single-step one instruction · Backspace reset · Esc quit.
 
 VX = low byte of VX × VY, VF = high byte. Example: 25 × 20 = 500 = `0x01F4` → VX = 244, VF = 1.
 Added through a one-line hook: `cpu.register_instruction("8XY8", 0xF00F, 0x8008, op)`.
+Our own game Whack-8XY8 uses it for grid-to-pixel positions (column × 8) and for random cells: the high byte of `random × 3` is a random row 0–2.
 
 ## Verified
 
 Timendus test suite: IBM logo ✓ · corax+ (all opcodes) ✓ · flags ✓ · quirks (CHIP-8 mode) ✓ · keypad EX9E / EXA1 / FX0A ✓.
-94 automated unit tests.
+101 automated unit tests.
 
 ## What we measured (2 minutes of play per game)
 

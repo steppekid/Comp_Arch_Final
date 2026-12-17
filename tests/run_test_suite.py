@@ -59,7 +59,7 @@ SCENARIOS = [
 GAME_INPUT_CHECKS = {
     "br8kout.ch8": 0x9, "down8.ch8": 0x5, "slipperyslope.ch8": 0x9,
     "snek.ch8": 0x8, "flightrunner.ch8": 0x9, "superpong.ch8": 0x6,
-    "mastermind.ch8": 0x9, "RPS.ch8": 0x1,
+    "mastermind.ch8": 0x9, "RPS.ch8": 0x1, "whack8xy8.ch8": 0x9,
 }
 
 

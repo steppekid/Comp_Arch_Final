@@ -1,6 +1,6 @@
 # Games
 
-All games come from the [CHIP-8 Archive](https://github.com/JohnEarnest/chip8Archive)
+All games except `whack8xy8.ch8` come from the [CHIP-8 Archive](https://github.com/JohnEarnest/chip8Archive)
 (John Earnest et al.), which releases everything under **CC0 "No Rights Reserved"**.
 All of them target plain CHIP-8 (no SCHIP/XO-CHIP), so they run on this emulator.
 
@@ -18,6 +18,10 @@ Controls were found by looking at which keys each ROM tests with `EX9E`/`EXA1`
 | `superpong.ch8` | offstatic (2021) | Fast pong | E start; W / S and A / D move | |
 | `mastermind.ch8` | William Donnelly (2015) | Code-breaking puzzle | A / D select, 4 confirm | |
 | `RPS.ch8` | SystemLogoff (2015) | Rock Paper Scissors | any key (menu uses FX0A) | |
+| `whack8xy8.ch8` | **Team A (ours)** | Whack-a-mole that uses our `8XY8` multiply | W A S D move, E whack | |
+
+`whack8xy8.ch8` is our own game, assembled from `programs/whack8xy8.asm`. It needs the
+Team A variant instruction, so it does not run with `--no-variant`.
 
 Run one with:
 
